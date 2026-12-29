@@ -1,0 +1,10 @@
+name = "sideoffice-email"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+# SIDEOFFICE_URL is a variable set in the dashboard; keep_vars leaves it there when the worker is deployed from here.
+keep_vars = true
+# EMAIL_INBOUND_SECRET and EMAIL_SEND_SECRET are secrets: set them in the dashboard or with `wrangler secret put`.
+
+# Sending through Cloudflare Email Service (the domain must be onboarded for sending there).
+[[send_email]]
+name = "EMAIL"

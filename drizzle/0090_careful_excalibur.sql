@@ -1,0 +1,1 @@
+ALTER TABLE "items" ADD COLUMN "working_at" timestamp with time zone;

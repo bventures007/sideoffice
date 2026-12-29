@@ -1,0 +1,1 @@
+ALTER TABLE "workspaces" ADD COLUMN "support_until" timestamp with time zone;

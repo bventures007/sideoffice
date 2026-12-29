@@ -1,0 +1,60 @@
+/* The structure of the page for coaches: hero, steps, ruled lists on black and the close. base.css gives the tokens,
+   bands and buttons. */
+.office-page.sp {
+  .sp-h1 { font-size: clamp(2.6rem, 8vw, 6rem); max-width: 22ch; }
+  .sp-gap { margin-top: 18px; }
+
+  /* First viewport: the promise, then the office at work. */
+  .sp-hero { padding-top: 56px; }
+  .sp-hero-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px; margin-top: 28px; }
+  .sp-hero-row .lead { margin: 0; max-width: 38rem; }
+  .sp-act { display: flex; flex-direction: column; gap: 10px; max-width: 20rem; }
+
+  /* The morning after: the night as journal lines, and the desk with what waits on you. */
+  .sp-morning-head { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 16px; font-size: 12px; text-transform: none; letter-spacing: 0; }
+  .sp-morning-head span:last-child { background: var(--ink); color: var(--paper); padding: 2px 8px; }
+  .sp-morning-foot { margin: 18px 0 0; max-width: 46rem; color: var(--soft); }
+
+  /* For whom: four kinds of building, as one bordered grid. */
+  .sp-for-whom { border-top: 1px solid var(--rule); }
+  .sp-whom { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--rule); background: var(--card); border-radius: 1.4rem; overflow: hidden; }
+  .sp-whom li { padding: 24px 28px 26px; }
+  .sp-whom li:nth-child(odd) { border-right: 1px solid var(--rule); }
+  .sp-whom li:nth-child(-n + 2) { border-bottom: 1px solid var(--rule); }
+  .sp-whom li:last-child { background: var(--quiet-card); }
+  .sp-whom .mono { font-size: 12px; color: var(--signal-ink); }
+  .sp-whom h3 { font-family: var(--font-shoulders), sans-serif; font-weight: 600; text-transform: none; font-size: 26px; line-height: 1.05; margin: 8px 0 10px; letter-spacing: -0.03em; }
+  .sp-whom p { margin: 0; color: var(--soft); font-size: 16px; }
+
+  /* Moving in. */
+  .sp-move { border-top: 1px solid var(--rule); }
+  .sp-steps { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 22px; }
+  .sp-steps li { display: grid; grid-template-columns: 3.2rem 1fr; gap: 14px; }
+  .sp-steps b { font-size: 19px; }
+  .sp-steps p { margin: 4px 0 0; }
+  .sp-step-n { font-size: 3rem; color: var(--signal); }
+
+  /* House rules, as a ruled list on black. */
+  .sp-rules { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--line-dark); }
+  .sp-rules li { display: flex; flex-direction: column; gap: 8px; padding: 22px 28px 26px 0; border-bottom: 1px solid var(--line-dark); }
+  .sp-rules li:nth-child(odd) { border-right: 1px solid var(--line-dark); }
+  .sp-rules li:nth-child(even) { padding-left: 28px; }
+  .sp-rules b { font-family: var(--font-shoulders), sans-serif; font-weight: 600; text-transform: none; font-size: 30px; line-height: 1; letter-spacing: -0.03em; }
+  .sp-rules li.is-free b { color: var(--signal); }
+
+  /* The close, on ink. */
+  .sp-close { background: var(--signal); color: var(--on-signal); padding-block: 96px; text-align: center; }
+  .sp-close h2 { font-size: clamp(3rem, 8vw, 5.5rem); }
+  .sp-close-act { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 28px; margin: 32px 0 26px; }
+  .sp-btn-black { background: var(--white); color: var(--black); }
+  .sp-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+  @media (max-width: 860px) {
+    .sp-whom { grid-template-columns: 1fr; }
+    .sp-whom li:nth-child(odd) { border-right: 0; }
+    .sp-whom li:not(:last-child) { border-bottom: 1px solid var(--rule); }
+    .sp-rules { grid-template-columns: 1fr; }
+    .sp-rules li:nth-child(odd) { border-right: 0; }
+    .sp-rules li:nth-child(even) { padding-left: 0; }
+  }
+}

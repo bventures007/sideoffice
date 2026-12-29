@@ -1,0 +1,309 @@
+@import "tailwindcss";
+
+/* Theme tokens. Light is the base; dark applies by system preference unless the user pinned a theme. */
+:root {
+  color-scheme: light;
+  --bg: #f5f5f6;
+  --glow: #ffffff;
+  --panel: #ffffff;
+  --line: #e6e6e8;
+  --ink: #111214;
+  --mute: #66666d;
+  /* The accent is ink: what to press is black on white, and colour is left for states (ok, warn, danger). */
+  --accent: #111214;
+  --on-accent: #ffffff;
+  /* What the human wrote in the conversation: a quiet tinted surface in both themes, never a block in the opposite colour. */
+  --mine: #ececee;
+  --on-mine: #111214;
+  --danger: #b3261e;
+  --ok: #1f8a4c;
+  --warn: #c77700;
+  /* The green dot in the wordmark sideoffice.ai and in the logo mark's office (its squares are one colour). The same in
+     both themes, so the dark blocks do not set it. */
+  --mark: #34c46e;
+  /* The logo mark's square: dark in both themes, like the app icon, so in dark it does not turn into a bright block.
+     In dark a touch lighter than the panels, so it stands off the background. */
+  --mark-tile: #111214;
+  /* One colour per team member in the timetable; told apart from each other, never a state. */
+  --cal-1: #2f6fde;
+  --cal-2: #8a4fd3;
+  --cal-3: #0f8f8a;
+  --cal-4: #c2428f;
+  --cal-5: #6b8e23;
+  --cal-6: #8a6a3b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #161618;
+    --glow: #26262a;
+    --panel: #1e1e21;
+    --line: #313136;
+    --ink: #ececee;
+    --mute: #8d8d95;
+    --accent: #ececee;
+    --on-accent: #111214;
+    --mine: #2e2e33;
+    --mark-tile: #2a2a2e;
+    --on-mine: #ececee;
+    --danger: #f28b82;
+    --ok: #5fd08a;
+    --warn: #f2b24d;
+    --cal-1: #7aa7ff;
+    --cal-2: #b794f6;
+    --cal-3: #4fd1c5;
+    --cal-4: #f08cc4;
+    --cal-5: #a8c964;
+    --cal-6: #c9a878;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #161618;
+  --glow: #26262a;
+  --panel: #1e1e21;
+  --line: #313136;
+  --ink: #ececee;
+  --mute: #8d8d95;
+  --accent: #ececee;
+  --on-accent: #111214;
+  --mine: #2e2e33;
+  --mark-tile: #2a2a2e;
+  --on-mine: #ececee;
+  --danger: #f28b82;
+  --ok: #5fd08a;
+  --warn: #f2b24d;
+  --cal-1: #7aa7ff;
+  --cal-2: #b794f6;
+  --cal-3: #4fd1c5;
+  --cal-4: #f08cc4;
+  --cal-5: #a8c964;
+  --cal-6: #c9a878;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-mine: var(--mine);
+  --color-on-mine: var(--on-mine);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-cal-1: var(--cal-1);
+  --color-cal-2: var(--cal-2);
+  --color-cal-3: var(--cal-3);
+  --color-cal-4: var(--cal-4);
+  --color-cal-5: var(--cal-5);
+  --color-cal-6: var(--cal-6);
+}
+
+body {
+  /* One glow at the top of the window. Without no-repeat it tiles on long pages and leaves a visible edge. */
+  background:
+    radial-gradient(1200px 600px at 50% -10%, var(--glow) 0%, transparent 70%) no-repeat fixed,
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  scrollbar-color: var(--line) transparent;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .field {
+    @apply w-full rounded-lg border border-line bg-panel px-3 py-2 text-sm text-ink outline-none placeholder:text-mute focus:border-mute;
+  }
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-line bg-panel px-3 py-2 text-sm text-ink transition hover:border-mute disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-ink px-4 py-2 text-sm font-medium text-bg transition hover:opacity-85 disabled:opacity-50;
+  }
+  .card {
+    @apply rounded-xl border border-line bg-panel/70 p-4;
+  }
+}
+
+/* Feedback: forms dim their buttons while saving, toasts slide in. */
+form[aria-busy="true"] button {
+  opacity: 0.55;
+  pointer-events: none;
+}
+/* The co-founder is at work: a segment runs along the top of the page. */
+.working-bar {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 30;
+  height: 3px;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* The first week under way, while the co-founder is quiet: how far it has come, along the top of the desk. */
+.settling-bar {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 30;
+  height: 3px;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.settling-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.working-bar.top-1 {
+  top: 0.25rem;
+}
+.working-bar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 33%;
+  background: var(--ok);
+  animation: working 1.6s ease-in-out infinite;
+}
+@keyframes working {
+  from { left: -33%; }
+  to { left: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .working-bar::before { animation: none; left: 0; width: 100%; opacity: 0.6; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toast {
+    animation: toast-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}
+
+/* On phones and tablets a date field takes the width its own format wants and grows out of its column. */
+input[type="date"].field,
+input[type="time"].field {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* A date field keeps the height of the fields beside it; Safari makes it taller otherwise. */
+input[type="date"].field {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  box-sizing: border-box;
+  height: 2.375rem;
+  padding-top: 0;
+  padding-bottom: 0;
+  line-height: calc(2.375rem - 2px);
+}
+input[type="date"].field::-webkit-date-and-time-value {
+  text-align: left;
+}
+/* In a row with other fields a date gets one fixed width that holds a full date in every browser, instead of
+   a share of the row: Safari on a tablet does not shrink a date field to the column it is given. */
+input[type="date"].field.date {
+  width: 11rem;
+  max-width: 100%;
+}
+
+/* A select draws its own arrow hard against the right edge, whatever the padding. Ours sits where the
+   text padding puts it: the native arrow is switched off and a small triangle is drawn in the muted colour. */
+select.field {
+  appearance: none;
+  padding-right: 2.25rem;
+  background-image: linear-gradient(45deg, transparent 50%, var(--color-mute) 50%), linear-gradient(135deg, var(--color-mute) 50%, transparent 50%);
+  background-position: calc(100% - 1.1rem) 50%, calc(100% - 0.8rem) 50%;
+  background-size: 0.3rem 0.3rem;
+  background-repeat: no-repeat;
+}
+
+/* The journal's live view: a new entry arrives with a short wash of the accent, like a line on a ticker. */
+@media (prefers-reduced-motion: no-preference) {
+  .live-in {
+    animation: live-in 2.4s ease-out;
+  }
+  @keyframes live-in {
+    from {
+      background-color: color-mix(in oklab, var(--accent) 18%, transparent);
+    }
+  }
+  .live-dot {
+    animation: live-dot 2s ease-in-out infinite;
+  }
+  @keyframes live-dot {
+    50% {
+      opacity: 0.3;
+    }
+  }
+}
+
+/* The desk's first view: the tray of what hangs on the founder is the one thing with a shadow. In dark a shadow does
+   not show, so it gets an edge there. The wires of the team's chart, and the pulse that draws itself once. */
+:root {
+  --wire: #d0d0d5;
+  --tray: 0 0 0 1px rgb(17 18 20 / 0.05), 0 1px 2px rgb(17 18 20 / 0.05), 0 12px 32px -12px rgb(17 18 20 / 0.16);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --wire: #47474e;
+    --tray: 0 0 0 1px var(--wire);
+  }
+}
+:root[data-theme="dark"] {
+  --wire: #47474e;
+  --tray: 0 0 0 1px var(--wire);
+}
+.desk-tray {
+  box-shadow: var(--tray);
+}
+.desk-wire {
+  border-color: var(--wire);
+}
+.desk-pulse {
+  stroke: var(--mark);
+}
+.desk-tip {
+  fill: var(--mark);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .desk-pulse {
+    stroke-dasharray: 1;
+    animation: desk-draw 0.28s linear backwards;
+  }
+  .desk-tip {
+    animation: desk-breathe 2.4s ease-in-out infinite;
+  }
+  @keyframes desk-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  @keyframes desk-breathe {
+    50% {
+      opacity: 0.35;
+    }
+  }
+}

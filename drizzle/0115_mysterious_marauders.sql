@@ -1,0 +1,1 @@
+CREATE INDEX "items_ws_dir_resolved" ON "items" USING btree ("workspace_id","direction","resolved_at");

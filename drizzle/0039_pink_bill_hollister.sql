@@ -1,0 +1,1 @@
+ALTER TABLE "kpis" ADD COLUMN "on_desk" boolean DEFAULT false NOT NULL;

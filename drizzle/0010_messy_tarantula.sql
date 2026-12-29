@@ -1,0 +1,1 @@
+ALTER TABLE "workspaces" ADD COLUMN "apps" jsonb DEFAULT '[]'::jsonb NOT NULL;

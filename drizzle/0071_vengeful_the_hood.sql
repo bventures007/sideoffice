@@ -1,0 +1,1 @@
+CREATE INDEX "mail_messages_date_odd" ON "mail_messages" USING btree ("workspace_id","account") WHERE "mail_messages"."date" > "mail_messages"."archived_at" or "mail_messages"."date" < '1980-01-01T00:00:00Z'::timestamptz;

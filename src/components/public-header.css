@@ -1,0 +1,174 @@
+/* The one header of every public page (`PublicHeader` in Public.tsx). It carries its own colours and sizes, so it looks
+   the same whichever palette the page below it has. One breakpoint decides between the links in a row and the menu
+   behind three lines, so exactly one of the two is ever there. */
+header.pub-head {
+  --ph-bg: light-dark(#ffffff, #141416);
+  --ph-ink: light-dark(#111214, #f2f2f4);
+  --ph-on-ink: light-dark(#ffffff, #111214);
+  --ph-sub: light-dark(#515158, #b1b1b8);
+  --ph-line: light-dark(#15151520, #ffffff1a);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  color: var(--ph-ink);
+  background: color-mix(in srgb, var(--ph-bg) 93%, transparent);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--ph-line);
+  font: 510 14px/1.5 var(--font-geist-sans), system-ui, sans-serif;
+  letter-spacing: -0.015em;
+
+  :focus-visible {
+    outline: 2px solid var(--brand-text);
+    outline-offset: 3px;
+  }
+  .ph-bar,
+  .ph-links,
+  .ph-account {
+    display: flex;
+    align-items: center;
+  }
+  .ph-bar {
+    height: 74px;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .ph-links {
+    gap: clamp(18px, 2.3vw, 34px);
+  }
+  .ph-account {
+    gap: 24px;
+  }
+  .wordmark {
+    font-size: 1.45rem;
+    gap: 0;
+    color: var(--ph-ink);
+  }
+  .ph-tagline {
+    display: block;
+    margin-top: 5px;
+    color: var(--ph-sub);
+    font-size: 12px;
+    font-weight: 450;
+    line-height: 1.2;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+  a.ph-link {
+    color: var(--ph-sub);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  a.ph-link:hover {
+    color: var(--brand-text);
+  }
+  a.ph-link[aria-current="page"] {
+    color: var(--ph-ink);
+    font-weight: 650;
+  }
+  a.ph-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 0 18px;
+    border-radius: 100px;
+    background: var(--ph-ink);
+    color: var(--ph-on-ink);
+    font-weight: 590;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+  a.ph-cta:hover {
+    background: var(--brand-mint);
+    color: #111214;
+  }
+
+  .pub-menu,
+  .pub-menu-close,
+  .pub-menu[open] .pub-menu-open {
+    display: none;
+  }
+  .pub-menu[open] .pub-menu-close {
+    display: block;
+  }
+  .pub-menu summary {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -11px;
+    list-style: none;
+    cursor: pointer;
+  }
+  .pub-menu summary::-webkit-details-marker {
+    display: none;
+  }
+  .pub-menu-panel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: grid;
+    padding: 8px 20px 20px;
+    font-size: 16px;
+    background: var(--ph-bg);
+    border-bottom: 1px solid var(--ph-line);
+    box-shadow: 0 14px 20px #0003;
+  }
+  .pub-menu-panel a.ph-link {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--ph-line);
+  }
+  .pub-menu-panel a.ph-cta {
+    min-height: 46px;
+    margin-top: 16px;
+  }
+
+  /* Below this the German links leave no room for the line under the name. */
+  @media (max-width: 959px) {
+    .ph-tagline {
+      display: none;
+    }
+  }
+  @media (max-width: 859px) {
+    .ph-links,
+    .ph-account > a.ph-link {
+      display: none;
+    }
+    .pub-menu {
+      display: block;
+    }
+    .ph-bar {
+      height: 63px;
+    }
+    .ph-account {
+      gap: 10px;
+    }
+  }
+  @media (min-width: 640px) and (max-width: 859px) {
+    .pub-menu-panel {
+      padding-inline: 40px;
+    }
+  }
+  @media (max-width: 480px) {
+    .wordmark {
+      font-size: 20px;
+    }
+    .ph-account > a.ph-cta {
+      min-height: 34px;
+      padding: 0 13px;
+      font-size: 12.5px;
+    }
+  }
+  @media (max-width: 359px) {
+    .ph-account > a.ph-cta {
+      display: none;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  header.pub-head a.ph-cta {
+    transition: none;
+  }
+}

@@ -1,0 +1,1 @@
+ALTER TABLE "workspaces" ADD COLUMN "pro_requested_at" timestamp with time zone;

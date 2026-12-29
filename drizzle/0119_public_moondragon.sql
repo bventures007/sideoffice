@@ -1,0 +1,1 @@
+ALTER TABLE "mirrors" ADD COLUMN "difference" jsonb;

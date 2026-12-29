@@ -1,0 +1,1 @@
+ALTER TABLE "rules" ADD COLUMN "armed" boolean DEFAULT true NOT NULL;

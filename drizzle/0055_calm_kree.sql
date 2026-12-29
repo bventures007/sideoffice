@@ -1,0 +1,1 @@
+ALTER TABLE "advisor_usage" ADD COLUMN "checks" integer DEFAULT 0 NOT NULL;

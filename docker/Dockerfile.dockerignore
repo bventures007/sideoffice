@@ -1,0 +1,18 @@
+# Read by Docker for docker/Dockerfile alone. A .dockerignore in the root could change what the cloud's build sees.
+.git
+.github
+**/node_modules
+**/.next
+.data
+# The cloud's Firebase configuration, and whatever secrets lie around.
+**/.env*
+**/*.pem
+mobile
+bench
+cloudflare
+docs
+docker
+live.png
+**/*.test.ts
+**/*.test.tsx
+**/*.tsbuildinfo

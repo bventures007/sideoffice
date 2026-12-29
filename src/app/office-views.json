@@ -1,0 +1,7 @@
+{
+  "desk": { "href": "/desk", "wide": 0, "small": 0 },
+  "schedule": { "href": "/schedule", "wide": 0, "small": 220 },
+  "mail": { "href": "/mail", "wide": 232, "small": 470 },
+  "team": { "href": "/workplace", "wide": 0, "small": 290 },
+  "agent": { "href": "/workplace?m=community", "wide": 0, "small": 470 }
+}

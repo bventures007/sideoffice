@@ -1,0 +1,1 @@
+CREATE INDEX "journal_ws_id" ON "journal" USING btree ("workspace_id","id");

@@ -1,0 +1,1 @@
+ALTER TABLE "mail_routes" ADD COLUMN "relation_match" text DEFAULT '' NOT NULL;

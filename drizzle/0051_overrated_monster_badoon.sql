@@ -1,0 +1,1 @@
+ALTER TABLE "agent_tokens" ADD COLUMN "visits" jsonb DEFAULT '[]'::jsonb NOT NULL;

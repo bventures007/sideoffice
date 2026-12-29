@@ -1,0 +1,1 @@
+CREATE INDEX "records_ws_created" ON "records" USING btree ("workspace_id","created_at");

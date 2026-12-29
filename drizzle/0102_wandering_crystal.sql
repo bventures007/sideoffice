@@ -1,0 +1,1 @@
+ALTER TABLE "workspaces" ADD COLUMN "simple_start" timestamp with time zone;

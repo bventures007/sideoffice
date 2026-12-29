@@ -1,0 +1,1 @@
+ALTER TABLE "coach_seats" ADD COLUMN "invited_by_founder" boolean DEFAULT false NOT NULL;

@@ -1,0 +1,1 @@
+ALTER TABLE "advisor_chats" ADD COLUMN "mode" text;

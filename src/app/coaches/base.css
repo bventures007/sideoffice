@@ -1,0 +1,94 @@
+/* The page for coaches: the public pages' palette (ink on paper; the signal colour is ink, white on black), scoped to it.
+   Dark by system preference unless a theme is pinned, the same switch as the app and the other public pages. The landing page's type comes
+   from landing.css; base.css holds the tokens, bands and buttons, sp.css the shared structure, coaches.css its own. */
+:root:has(.office-page) body {
+  background: #f5f5f6;
+}
+
+.office-page {
+  --black: #111214;
+  --white: #ffffff;
+  --paper: #f5f5f6;
+  --ink: #111214;
+  --soft: #55555c;
+  --soft-dark: #a1a1a8;
+  --rule: #e6e6e8;
+  --line-dark: #333333;
+  --signal: #111214;
+  --signal-ink: #111214;
+  --on-signal: #ffffff;
+  --card: #ffffff;
+  --flash: #3a3b40;
+  --halo: rgba(255, 255, 255, 0.85);
+  --quiet-card: #f1f1f3;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.55 var(--font-plex), system-ui, sans-serif;
+  overflow-x: clip;
+  flex: 1;
+
+  * { box-sizing: border-box; }
+  :focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+  a { color: inherit; }
+
+  /* The shared public column, as PAGE_WRAP in components/Public.tsx, so the header's logo lines up with the content. */
+  .wrap { --pad: 1.25rem; max-width: 1280px; margin: 0 auto; padding-left: max(var(--pad), env(safe-area-inset-left, 0px)); padding-right: max(var(--pad), env(safe-area-inset-right, 0px)); }
+  @media (min-width: 640px) { .wrap { --pad: 2.5rem; } }
+  @media (min-width: 1100px) { .wrap { --pad: 4rem; } }
+  .display { font-family: var(--font-shoulders), "Arial Narrow", sans-serif; font-weight: 600; text-transform: none; line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; margin: 0; }
+  .mono { font-family: var(--font-plex-mono), ui-monospace, monospace; font-size: 13px; letter-spacing: 0; text-transform: none; }
+  .soft { color: var(--soft); }
+  .hl { color: var(--signal); }
+  .eyebrow { color: var(--signal-ink); margin-bottom: 14px; display: block; }
+  .lead { font-size: 1.25rem; max-width: 42rem; }
+  code { font-family: var(--font-plex-mono), monospace; font-size: 0.85em; background: var(--card); border: 1px solid var(--rule); padding: 0 5px; }
+  section.band { padding-block: 80px; }
+  h2.display { font-size: clamp(2.5rem, 6vw, 4.6rem); }
+  .on-black { --signal: #ffffff; --signal-ink: #ffffff; --on-signal: #111214; background: var(--black); color: var(--white); }
+  .on-black .soft { color: var(--soft-dark); }
+  .on-black .eyebrow { color: var(--signal); }
+  /* Buttons are pills, as on the landing page. */
+  .btn { display: inline-flex; align-items: center; gap: 8px; background: var(--signal); color: var(--on-signal); font-weight: 600; padding: 14px 22px; text-decoration: none; border: 0; cursor: pointer; font-size: 16px; font-family: inherit; border-radius: 999px; }
+
+  /* Anchors land below the sticky header, not behind it. */
+  section[id], [id^="f-"] { scroll-margin-top: 96px; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):has(.office-page) body {
+    background: #161618;
+  }
+  :root:not([data-theme="light"]) .office-page {
+    color-scheme: dark;
+    --black: #0b0b0c;
+    --paper: #161618;
+    --ink: #ececee;
+    --soft: #a1a1a8;
+    --rule: #2e2e33;
+    --signal: #ececee;
+    --signal-ink: #ececee;
+    --on-signal: #111214;
+    --card: #1e1e21;
+    --flash: #d4d4d8;
+    --halo: rgba(22, 22, 24, 0.85);
+    --quiet-card: #1a1a1d;
+  }
+}
+:root[data-theme="dark"]:has(.office-page) body {
+  background: #161618;
+}
+:root[data-theme="dark"] .office-page {
+  color-scheme: dark;
+  --black: #0b0b0c;
+  --paper: #161618;
+  --ink: #ececee;
+  --soft: #a1a1a8;
+  --rule: #2e2e33;
+  --signal: #ececee;
+  --signal-ink: #ececee;
+  --on-signal: #111214;
+  --card: #1e1e21;
+  --flash: #d4d4d8;
+  --halo: rgba(22, 22, 24, 0.85);
+  --quiet-card: #1a1a1d;
+}

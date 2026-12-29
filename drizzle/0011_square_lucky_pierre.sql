@@ -1,0 +1,1 @@
+CREATE INDEX "records_ws_contract_updated" ON "records" USING btree ("workspace_id","contract","updated_at");

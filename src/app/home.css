@@ -1,0 +1,403 @@
+/* The landing page: ink on pure white, cool cards with a breath of mint, green for what is live; in dark, light ink on near black.
+   Its own scoped palette, and the drawn screens inside the cards follow it, as the app does. */
+:root:has(.home) body {
+  background: #ffffff;
+}
+
+.home {
+  --h-bg: #ffffff;
+  --h-card: #eff5f2;
+  --h-inset: #f6faf8;
+  --h-panel: #ffffff;
+  --h-ink: #111214;
+  --h-mute: #55555c;
+  --h-quiet: #66666d;
+  --h-grey: #8a8a90;
+  --h-line: #dfe7e3;
+  --h-line-2: #cfd9d4;
+  --h-soft: #e6eeea;
+  --h-live: #1f8a4c;
+  --h-live-soft: #e3f4ea;
+  --h-you: #ffe9a8;
+  --h-on-ink: #ffffff;
+  --h-ink-hover: #2a2b2e;
+  --h-bar: #1a1a1c;
+  --h-frame: #232326;
+  --h-text2: #3f3f45;
+  --h-select: #d4d4d8;
+  --h-band: #111214;
+  --h-on-band: #ececee;
+  --h-band-mute: #a9a9b1;
+  --h-alert: #c2410c;
+  background: var(--h-bg);
+  color: var(--h-ink);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  overflow-x: clip;
+}
+/* Dark: by system preference unless a theme is pinned, the same switch as the app (globals.css). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):has(.home) body {
+    background: #141416;
+  }
+  :root:not([data-theme="light"]) .home {
+    color-scheme: dark;
+    --h-bg: #141416;
+    --h-card: #1d1d20;
+    --h-inset: #19191c;
+    --h-panel: #212125;
+    --h-ink: #ececee;
+    --h-mute: #b4b4bb;
+    --h-quiet: #9a9aa2;
+    --h-grey: #7a7a82;
+    --h-line: #2c2c31;
+    --h-line-2: #3a3a40;
+    --h-soft: #2c2c31;
+    --h-live: #5fd08a;
+    --h-live-soft: #183323;
+    --h-you: #4d3f12;
+    --h-on-ink: #111214;
+    --h-ink-hover: #d4d4d8;
+    --h-bar: #0c0c0e;
+    --h-frame: #3a3a40;
+    --h-text2: #c4c4ca;
+    --h-select: #3a3a40;
+    --h-band: #0c0c0e;
+    --h-alert: #f28b5c;
+  }
+}
+:root[data-theme="dark"]:has(.home) body {
+  background: #141416;
+}
+:root[data-theme="dark"] .home {
+  color-scheme: dark;
+  --h-bg: #141416;
+  --h-card: #1d1d20;
+  --h-inset: #19191c;
+  --h-panel: #212125;
+  --h-ink: #ececee;
+  --h-mute: #b4b4bb;
+  --h-quiet: #9a9aa2;
+  --h-grey: #7a7a82;
+  --h-line: #2c2c31;
+  --h-line-2: #3a3a40;
+  --h-soft: #2c2c31;
+  --h-live: #5fd08a;
+  --h-live-soft: #183323;
+  --h-you: #4d3f12;
+  --h-on-ink: #111214;
+  --h-ink-hover: #d4d4d8;
+  --h-bar: #0c0c0e;
+  --h-frame: #3a3a40;
+  --h-text2: #c4c4ca;
+  --h-select: #3a3a40;
+  --h-band: #0c0c0e;
+  --h-alert: #f28b5c;
+}
+.home ::selection {
+  background: var(--h-select);
+}
+.home :focus-visible {
+  outline: 2px solid var(--h-ink);
+  outline-offset: 3px;
+}
+.home [id] {
+  scroll-margin-top: 5rem;
+}
+.home .landing {
+  background: transparent;
+  color: var(--h-ink);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* Layout and type. .h-wrap is PAGE_WRAP (components/Public.tsx) in CSS: change both together. */
+.h-wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  box-sizing: border-box;
+}
+@media (min-width: 640px) {
+  .h-wrap {
+    padding: 0 2.5rem;
+  }
+}
+@media (min-width: 1100px) {
+  .h-wrap {
+    padding: 0 4rem;
+  }
+}
+.h-section {
+  padding-top: clamp(5rem, 9vw, 8rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+.h-kicker {
+  margin: 0 0 1.25rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--h-quiet);
+}
+.h-h2 {
+  font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+  margin: 0;
+  text-wrap: balance;
+}
+.h-h3 {
+  font-size: clamp(1.6rem, 2.8vw, 2.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+  margin: 0;
+}
+.h-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem 4rem;
+}
+.h-head > div {
+  flex: 1 1 28rem;
+  max-width: 50rem;
+}
+.h-side {
+  flex: 0 1 25rem;
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.55;
+  color: var(--h-quiet);
+}
+.h-side b {
+  color: var(--h-ink);
+  font-weight: 500;
+}
+.h-text {
+  margin: 1.1rem 0 0;
+  font-size: 1.1rem;
+  line-height: 1.55;
+  color: var(--h-mute);
+  max-width: 36em;
+}
+.h-small {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--h-quiet);
+  margin: 0;
+}
+.h-xs {
+  font-size: 0.75rem;
+}
+.h-quiet {
+  color: var(--h-quiet);
+}
+.h-ok {
+  color: var(--h-live);
+}
+.h-caption {
+  font-size: 0.8rem;
+  color: var(--h-quiet);
+}
+
+/* Buttons and links */
+.h-act {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 2.25rem;
+}
+.h-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--h-ink);
+  color: var(--h-on-ink);
+  border-radius: 999px;
+  padding: 0.95rem 1.7rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+.h-btn:hover {
+  background: var(--h-ink-hover);
+}
+.h-btn-ghost {
+  background: transparent;
+  color: var(--h-ink);
+  border: 1px solid var(--h-line-2);
+  font-weight: 500;
+}
+.h-btn-ghost:hover {
+  background: var(--h-panel);
+}
+.h-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+.h-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.h-screen {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.h-card {
+  background: var(--h-card);
+  border-radius: 1.25rem;
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.h-card h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+}
+.h-card > p {
+  margin: 0;
+  min-height: 2.9em;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--h-quiet);
+}
+.h-stores {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.h-qr {
+  width: 5.5rem;
+  height: 5.5rem;
+  background: #fff;
+  padding: 0.4rem;
+  border-radius: 0.75rem;
+}
+.h-faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 0;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+.h-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.h-faq-item summary svg {
+  flex: none;
+  color: var(--h-quiet);
+  transition: transform 0.2s ease;
+}
+.h-faq-item[open] summary svg {
+  transform: rotate(45deg);
+}
+
+/* The close: big, and the way in */
+.h-close {
+  margin-top: clamp(5rem, 9vw, 8rem);
+  padding: clamp(4rem, 8vw, 7rem) 0;
+  border-top: 1px solid var(--h-line);
+  border-bottom: 1px solid var(--h-line);
+}
+.h-close-in {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+}
+.h-close .h-small {
+  margin-top: 1rem;
+}
+
+/* Questions */
+.h-faq {
+  gap: 0;
+  padding-bottom: 5rem;
+}
+.h-faq-item {
+  border-bottom: 1px solid var(--h-line);
+}
+.h-faq-item p {
+  margin: 0 0 1.25rem;
+  max-width: 40em;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--h-mute);
+}
+.h-faq .h-link {
+  margin-top: 2rem;
+}
+.h-copy {
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.6rem 0.6rem 1rem;
+  border-radius: 0.9rem;
+  background: var(--h-card);
+}
+.h-copy.is-wrap {
+  align-items: flex-start;
+}
+.h-copy code {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.95rem;
+  color: var(--h-ink);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.h-copy.is-wrap code {
+  font-family: inherit;
+  font-size: 0.85rem;
+  white-space: normal;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.h-copy-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.8rem;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--h-on-ink);
+  background: var(--h-ink);
+  cursor: pointer;
+}
+.h-copy-btn:hover {
+  background: var(--h-ink-hover);
+}
+@media (max-width: 640px) {
+  .h-copy.is-wrap {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .h-copy.is-wrap .h-copy-btn {
+    align-self: flex-start;
+  }
+}

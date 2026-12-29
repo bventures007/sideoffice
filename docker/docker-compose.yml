@@ -1,0 +1,69 @@
+# SideOffice on a server of one's own: docs/SELF-HOSTING.md. The settings are in docker/.env, made by docker/start.sh.
+name: sideoffice
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: sideoffice-self-hosted
+    init: true
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      SELF_HOST: "1"
+      FILES_DIR: /data/files
+      DATABASE_URL: postgres://sideoffice:${POSTGRES_PASSWORD:?Run docker/start.sh first}@db:5432/sideoffice
+      SESSION_SECRET: ${SESSION_SECRET:?Run docker/start.sh first}
+      SECRETS_KEY: ${SECRETS_KEY:?Run docker/start.sh first}
+      SELF_HOST_ADMIN_EMAIL: ${SELF_HOST_ADMIN_EMAIL:?Run docker/start.sh first}
+      SELF_HOST_ADMIN_PASSWORD: ${SELF_HOST_ADMIN_PASSWORD:?Run docker/start.sh first}
+      APP_URL: ${APP_URL:-http://localhost:3000}
+    ports:
+      # Only this machine reaches it, unless WEB_BIND says otherwise.
+      - "${WEB_BIND:-127.0.0.1}:${WEB_PORT:-3000}:3000"
+    volumes:
+      - files:/data/files
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: sideoffice
+      POSTGRES_DB: sideoffice
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run docker/start.sh first}
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sideoffice -d sideoffice -h 127.0.0.1"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  # Only with `docker/start.sh --tunnel`: a public https address for trying it out, new at every start.
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    profiles: [tunnel]
+    restart: unless-stopped
+    depends_on:
+      web:
+        condition: service_healthy
+    command: tunnel --no-autoupdate --url http://web:3000
+  # Only with COMPOSE_PROFILES=https and DOMAIN in docker/.env: takes ports 80 and 443 and fetches the certificate itself.
+  proxy:
+    image: caddy:2-alpine
+    profiles: [https]
+    restart: unless-stopped
+    depends_on:
+      web:
+        condition: service_healthy
+    command: caddy reverse-proxy --from ${DOMAIN:-localhost} --to web:3000
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - proxy:/data
+volumes:
+  db:
+  files:
+  proxy:

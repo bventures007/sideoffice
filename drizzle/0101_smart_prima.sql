@@ -1,0 +1,1 @@
+ALTER TABLE "items" ADD COLUMN "can_wait" boolean DEFAULT false NOT NULL;

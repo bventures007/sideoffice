@@ -1,0 +1,44 @@
+/* What only the page for coaches has: the sparring card, what a coach sees and does not, the points and the questions. */
+.office-page.sp {
+
+  /* The page for coaches. */
+  .co-hero { padding-bottom: 72px; }
+  .co-quote { font-size: clamp(2rem, 4.6vw, 3.6rem); max-width: 26ch; text-transform: none; }
+  .co-three { grid-template-columns: repeat(3, 1fr); }
+  .co-three li:nth-child(odd) { border-right: 0; }
+  .co-three li:not(:last-child) { border-right: 1px solid var(--line-dark); }
+  .co-three li:nth-child(even) { padding-left: 0; }
+  .co-three li:not(:first-child) { padding-left: 28px; }
+  .co-steps { grid-template-columns: repeat(2, 1fr); gap: 28px 48px; max-width: none; }
+  .co-sees { margin-top: 36px; display: grid; grid-template-columns: 1.4fr 1fr; border: 1px solid var(--rule); background: var(--card); border-radius: 1.4rem; overflow: hidden; }
+  .co-sees > div { padding: 24px 28px 26px; }
+  .co-sees > div:first-child { border-right: 1px solid var(--rule); }
+  .co-sees ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; }
+  .co-sees li { display: flex; align-items: center; gap: 10px; font-size: 16px; }
+  .co-sees li svg { color: var(--signal-ink); flex: none; }
+  .co-not { background: var(--paper); }
+  .co-not ul { grid-template-columns: 1fr; }
+  .co-not li { color: var(--soft); }
+  .co-not li svg { color: var(--soft); }
+  .co-not .sp-morning-head span:last-child { background: var(--soft); }
+  .co-points { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .co-points li { display: flex; flex-direction: column; gap: 6px; }
+  .co-points b { font-size: 18px; }
+  .co-faq { margin-top: 32px; border-top: 1px solid var(--ink); max-width: 52rem; }
+  .co-faq details { border-bottom: 1px solid var(--rule); padding: 18px 0; }
+  .co-faq summary { cursor: pointer; font-weight: 600; font-size: 19px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  .co-faq summary::-webkit-details-marker { display: none; }
+  .co-faq summary::after { content: "+"; color: var(--signal-ink); font-weight: 700; }
+  .co-faq details[open] summary::after { content: "–"; }
+  .co-faq p { margin: 10px 0 0; max-width: 44rem; }
+
+  @media (max-width: 860px) {
+    .co-steps, .co-sees, .co-points, .co-three { grid-template-columns: 1fr; }
+    .co-sees > div:first-child { border-right: 0; border-bottom: 1px solid var(--rule); }
+    .co-three li:not(:last-child) { border-right: 0; }
+    .co-three li:not(:first-child) { padding-left: 0; }
+  }
+  @media (max-width: 640px) {
+    .co-sees ul { grid-template-columns: 1fr; }
+  }
+}
