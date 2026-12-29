@@ -102,6 +102,9 @@ test("No write without a journal entry: every function that changes the database
   const exempt: Record<string, string> = {
     loginSetup: "makes the one account of a self-hosted server from its settings; belongs to no workspace",
     loginAccept: "a person sets their own password; belongs to no workspace, and opening their paused companies again is in each journal",
+    loginPhone: "signs a phone in to a self-hosted server; belongs to no workspace, as a session does",
+    loginPhoneUser: "notes when a phone was last there; not a change anyone made",
+    loginPhoneEnd: "ends a phone's sign-in; belongs to no workspace, as a session does",
     loginCheck: "counts tries to sign in, for the brake; belongs to no workspace, and not a change anyone made",
     aheadErase: "empties the hints about an erased person inside subjectErase, whose entry stands for it",
     advisorSpend: "adds to the day's usage inside advisorStep and aheadStore, whose entries carry the cost",
@@ -162,6 +165,9 @@ test("No write without a journal entry: every function that changes the database
   const notAnAction: Record<string, string> = {
     loginSetup: "belongs to no workspace, so no journal to be one transaction with",
     loginAccept: "belongs to no workspace; the link is taken in one statement",
+    loginPhone: "belongs to no workspace, like the try it counts",
+    loginPhoneUser: "notes when a phone was last there while it reads",
+    loginPhoneEnd: "belongs to no workspace",
     loginCheck: "a try has to be counted at once and for good, before the password is looked at",
     journalWrite: "it is the journal, and takes part in the transaction of the action that calls it",
     userSeen: exempt.userSeen,

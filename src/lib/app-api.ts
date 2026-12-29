@@ -1,10 +1,17 @@
-import { accountActivate, companyHeld, OpsError, ownWorkspace, playgroundGet, userSeen, type Ctx } from "@/core/ops";
+import { accountActivate, companyHeld, loginPhoneUser, OpsError, ownWorkspace, playgroundGet, userSeen, type Ctx } from "@/core/ops";
+import { selfHost } from "@/core/self-host";
 import { devAuth, userFromFirebaseToken, type SessionUser } from "@/lib/session";
+
+/**
+ * What this server's door can do, as a number the app reads: raised when the app needs something new from it. Someone's own
+ * server may be older than the app in their hand, which then says so (`SERVER_NEEDS` in `mobile/`).
+ */
+export const APP_API = 1;
 
 /**
  * The door of the phone app (`/api/app/…`). The app signs in with the same Firebase project as the web and
  * sends the ID token it holds as `Authorization: Bearer <token>`; this server checks it the way `/api/session`
- * does and works out the person's company the way `requireOwn` and `requireWorkspace` do, without a cookie and
+ * does (on a self-hosted server the token `/api/app/session` gave it, rule 44) and works out the person's company the way `requireOwn` and `requireWorkspace` do, without a cookie and
  * without redirects. It never creates a company: one that does not exist yet is made on the web, and until then
  * the app answers 404 `no_company`. A paused account is
  * refused. The app is in the person's own company unless `x-cofounder-company` asks for their sandbox (`sandbox`) or
@@ -29,11 +36,14 @@ export const json = (body: unknown, status = 200) =>
 /** The preflight of a browser (the app's web build); a native app sends none. */
 export const preflight = () => new Response(null, { status: 204, headers: CORS });
 
+export const tokenOf = (req: Request) => /^Bearer\s+(\S+)$/i.exec(req.headers.get("authorization") ?? "")?.[1] ?? null;
+
 /** The person behind the token, or null. `dev` stands for the demo sign-in where that exists (never in production). */
 async function userOf(req: Request): Promise<SessionUser | null> {
-  const token = /^Bearer\s+(\S+)$/i.exec(req.headers.get("authorization") ?? "")?.[1];
+  const token = tokenOf(req);
   if (!token) return null;
   if (devAuth && token === "dev") return { id: "dev-user", email: "demo@localhost", name: "Demo", verified: true };
+  if (selfHost()) return loginPhoneUser(token);
   return userFromFirebaseToken(token).catch(() => null);
 }
 

@@ -22,7 +22,9 @@ import { itemGet } from "./mail";
 import { filesAbout } from "./files";
 import { roleList, teamTree, type TeamNode } from "./skills";
 import { bandStanding, bandsNow } from "./journey";
+import { selfHost } from "../self-host";
 import { companiesWaiting } from "./companies";
+import { loginPhonesHeld } from "./logins";
 
 // ---------- Phone app: the desk in a pocket ----------
 
@@ -661,7 +663,7 @@ export const appDeviceForget = act(async function appDeviceForget(ctx: Ctx, toke
  */
 async function phonesOf(workspaceId: string) {
   const db = await getDb();
-  const phone = { token: s.appDevices.token, userId: s.appDevices.userId, workspaceId: s.appDevices.workspaceId };
+  const phone = { token: s.appDevices.token, userId: s.appDevices.userId, workspaceId: s.appDevices.workspaceId, lastSeenAt: s.appDevices.lastSeenAt };
   const max = APP_PUSH.devicesPerPerson * 5;
   const ws = await getWorkspace(workspaceId);
   const people = [ws.heldBy, ws.takenBy].filter((id) => id !== null);
@@ -672,7 +674,7 @@ async function phonesOf(workspaceId: string) {
         .where(and(inArray(s.appDevices.userId, people), isNull(s.workspaces.pausedAt))).limit(max)
       : [],
   ]);
-  return { company: ws.name, phones: [...its, ...holders] };
+  return { company: ws.name, phones: await loginPhonesHeld([...its, ...holders]) };
 }
 
 /**
@@ -682,6 +684,8 @@ async function phonesOf(workspaceId: string) {
  * fails the action that put the item there. Journalled once with how many phones it reached.
  */
 async function appPushItem(ctx: Ctx, item: { id: string; kind: string; title: string }) {
+  // A self-hosted server may keep its titles to itself: they pass through Expo and Apple or Google (rule 44).
+  if (selfHost() && process.env.APP_PUSH === "off") return;
   const { company, phones } = await phonesOf(ctx.workspaceId);
   if (!phones.length) return;
   const m = msg(ctx);

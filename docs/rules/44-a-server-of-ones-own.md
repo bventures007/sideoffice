@@ -21,9 +21,18 @@ nothing is deleted, and a new link opens it again. Only the owner makes, sees an
 company (`login.invited`, `login.closed`). Passwords are
 hashed with scrypt; a try is counted before the password is looked at (`loginCheck`), and after `LOGIN.free` wrong ones
 one waits. A changed password ends the sessions from before (`loginHolds`, asked in `getUser`). `loginCheck` knows nothing
-of cookies, so the phone app can later get a token by the same check. **Firebase is refused outright**
+of cookies, so the phone app gets a token by the same check. **Firebase is refused outright**
 (`userFromFirebaseToken`): whoever has an account in the cloud's project would otherwise get in. Cookies need https unless
 `APP_URL` says http (`secureCookies`).
+
+**The phone app** signs in with `/api/app/session` (`loginPhone`, table `login_tokens`, kept as a hash): one official app for the
+cloud and every server, never one per server. The token ends with signing out, `LOGIN.phoneDays` without being opened, and
+like every session with a new password or a closed account (`loginPhoneUser`), which also ends the pushes to that phone
+(`loginPhonesHeld`). Its GET tells anyone that a SideOffice is here and what its door can do (`APP_API`; raise it when the app
+needs something new, and `SERVER_NEEDS` in `mobile/` with it), so the app sends a password only to a SideOffice of someone's
+own and says when it is too old. Deleting the account wants a sign-in of the last five minutes, as Firebase does in the
+cloud. Pushes go straight from the server through Expo, which takes them without a key while "Enhanced security for push" stays
+off in the Expo project: switched on, it would silence every self-hosted server. `APP_PUSH=off` sends none.
 
 **No packages:** `effectivePlan` answers one without an end (`Infinity`, in JSON `null`: no limit), so every gate, the
 credits, the advisor's allowance and the mail quota follow from one place; `proOffer` is null, credits are not booked, no
@@ -32,8 +41,8 @@ disk (`FILES_DIR`). **The clock** (`src/core/clock.ts`) calls what the cloud's s
 once the one before is over; a new tick goes into `platformTick`.
 
 **Nothing of the cloud shows:** no `Analytics`, no terms to accept, no landing page, prices or legal texts (`src/proxy.ts`
-leads there to the desk; the help and the library stay, without packages: `src/docs/index.ts`), no feedback, no phone app
-(it signs in to the cloud alone), no advisor without a key. A new link to the operator, a store or a price asks `selfHost`.
+leads there to the desk; the help and the library stay, without packages: `src/docs/index.ts`), no feedback, no link to the
+phone app's stores yet, no advisor without a key. A new link to the operator, a store or a price asks `selfHost`.
 
 **Backup of the whole server** (`docker/backup.sh`, `docker/restore.sh`): database and files in one archive, without
 `SECRETS_KEY`, but with a mark of it, so a restore under another key is refused. A restore reads everything in beside what is

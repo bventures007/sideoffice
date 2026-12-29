@@ -217,3 +217,74 @@ test("Nothing in the root of the repository makes Railway build the cloud from t
   expect(readFileSync("docker/Dockerfile.dockerignore", "utf8")).toMatch(/^\*\*\/\.env\*$/m);
   expect(readFileSync(".gitignore", "utf8")).toMatch(/^\/docker\/\.env$/m);
 });
+
+test("The phone app signs in with a token of this server, which signing out, a new password and deleting the account end", async () => {
+  await ops.loginSetup();
+  await tries({ failures: 0, lastTryAt: null });
+  const session = await import("@/app/api/app/session/route");
+  const me = await import("@/app/api/app/me/route");
+  const account = await import("@/app/api/app/account/route");
+  const none = { params: Promise.resolve({}) };
+  const call = (path: string, method: string, body?: unknown, token?: string) => new Request(`https://office.example/api/app/${path}`, { method, headers: { ...(token ? { authorization: `Bearer ${token}` } : {}), "content-type": "application/json" }, ...(body ? { body: JSON.stringify(body) } : {}) });
+  const signIn = async (password: string, email = "owner@example.com") => session.POST(call("session", "POST", { email, password }));
+  const home = async (token: string) => (await me.GET(call("me", "GET", undefined, token), none)).status;
+
+  expect(await (await session.GET()).json()).toMatchObject({ sideoffice: true, own: true, api: expect.any(Number) });
+  expect((await signIn("not it at all")).status).toBe(401);
+  expect((await session.POST(call("session", "POST", { email: 1 }))).status).toBe(401);
+  await tries({ failures: 1000, lastTryAt: new Date() });
+  expect((await signIn(PASSWORD)).status).toBe(429);
+  await tries({ failures: 0, lastTryAt: null });
+
+  await ops.ensureWorkspace({ id: ops.LOGIN.owner, email: "owner@example.com" });
+  const { token } = await (await signIn(PASSWORD)).json();
+  const other = (await (await signIn(PASSWORD)).json()).token as string;
+  expect(await home(token)).toBe(200);
+  expect(await home("made-up")).toBe(401);
+  expect(JSON.stringify(await (await getDb()).select().from(s.loginTokens))).not.toContain(token);
+  // Signing out ends this phone alone.
+  await session.DELETE(call("session", "DELETE", undefined, token));
+  expect([await home(token), await home(other)]).toEqual([401, 200]);
+  // One not opened for long has to sign in again, and only so many are kept.
+  await (await getDb()).update(s.loginTokens).set({ lastSeenAt: new Date(Date.now() - (ops.LOGIN.phoneDays + 1) * 86_400_000) });
+  expect(await home(other)).toBe(401);
+  for (let i = 0; i < ops.LOGIN.phones + 2; i++) await ops.loginPhone("owner@example.com", PASSWORD);
+  expect(await (await getDb()).select().from(s.loginTokens)).toHaveLength(ops.LOGIN.phones);
+
+  // The phone hears about a decision until the password is changed; then it is out, and a lost one hears nothing more.
+  const ctx = { workspaceId: (await ops.ownWorkspace(ops.LOGIN.owner))!.id, actor: "agent:Test" };
+  const { token: kept } = await (await signIn(PASSWORD)).json();
+  await ops.appDeviceRegister({ ...ctx, actor: "human:Owner" }, ops.LOGIN.owner, { token: "ExponentPushToken[selfhostselfhost]", platform: "ios" });
+  const pushes: string[] = [];
+  vi.stubGlobal("fetch", async (_: string, init: RequestInit) => { pushes.push(String(init.body)); return Response.json({ data: [{ status: "ok" }] }); });
+  try {
+    await ops.itemCreate(ctx, { direction: "to_human", kind: "approval", title: "One" });
+    expect(pushes).toHaveLength(1);
+    vi.stubEnv("APP_PUSH", "off");
+    await ops.itemCreate(ctx, { direction: "to_human", kind: "approval", title: "Two" });
+    expect(pushes).toHaveLength(1);
+    vi.stubEnv("APP_PUSH", "");
+    await tries({ changedAt: new Date(Date.now() + 5000) });
+    await ops.itemCreate(ctx, { direction: "to_human", kind: "approval", title: "Three" });
+    expect(pushes).toHaveLength(1);
+    expect(await home(kept)).toBe(401);
+  } finally {
+    vi.unstubAllGlobals();
+    await tries({ changedAt: new Date(Date.now() - 60_000) });
+  }
+
+  // Deleting the account wants a fresh sign-in, and ends every phone's.
+  await (await getDb()).update(s.loginTokens).set({ createdAt: new Date(Date.now() - 6 * 60_000), lastSeenAt: new Date() });
+  await tries({ changedAt: new Date(Date.now() - 3_600_000) });
+  expect((await account.DELETE(call("account", "DELETE", {}, kept), none)).status).toBe(400);
+  const { token: fresh } = await (await signIn(PASSWORD)).json();
+  expect((await account.DELETE(call("account", "DELETE", {}, fresh), none)).status).toBe(200);
+  expect(await ops.ownWorkspace(ops.LOGIN.owner)).toBeNull();
+  expect(await (await getDb()).select().from(s.loginTokens)).toHaveLength(0);
+
+  // The cloud has no such door, and takes no such token.
+  vi.stubEnv("SELF_HOST", "");
+  expect((await signIn(PASSWORD)).status).toBe(404);
+  expect(await (await session.GET()).json()).toMatchObject({ own: false });
+  expect(await home(fresh)).toBe(401);
+});

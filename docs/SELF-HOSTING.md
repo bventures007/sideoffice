@@ -27,6 +27,7 @@ Afterwards `docker compose up -d` and the other Compose commands work as well, i
 | `POSTGRES_PASSWORD` | The database's. Set when the database is first made. |
 | `DOMAIN`, `COMPOSE_PROFILES` | A public address with https, see below. |
 | `SOURCE_URL` | Where your version's source can be had. Shows a link on the sign-in page, in the account menu and in the help's footer. |
+| `APP_PUSH` | `off` sends nothing to phones, see "The phone app". |
 | `WEB_PORT`, `WEB_BIND` | Port, and which network may reach it. By default only this machine. |
 
 Everything else, such as `ADVISOR_KEY`, WhatsApp, Google or an S3 bucket, is optional and explained in `.env.example`.
@@ -112,6 +113,19 @@ database and keys and could read it. Two people cannot sign in to the same compa
 
 Closing an account signs the person out and pauses their companies and AIs. Nothing is deleted; a new link opens it again.
 
+## The phone app
+
+The SideOffice app signs in here too: on its sign-in page "Sign in to your own server", then your address, email and
+password. It needs a public address with https (the tunnel will do for trying it out). If the choice is missing, the app is
+older than this: open it, close it and open it again, or update it in the store. The company is set up on the web first.
+
+Signing out, a new password and closing the account end the app's sign-in; so does not opening it for 180 days. If a phone
+is lost, change the password.
+
+A phone that allows it is told about new decisions. That message goes from your server through Expo to Apple or Google:
+its kind, its title, with several companies the company's name, and how many things wait, never the text or files. With
+`APP_PUSH=off` in `docker/.env` nothing is sent; the app works the same and only stays quiet.
+
 ## Update
 
 Take the new version of the code (`git pull`), then `./docker/start.sh`. The database is brought up to date at the start.
@@ -174,5 +188,4 @@ The password protects the journal's sealed parts, not the rest of the file, and 
 
 ## Not there yet
 
-- **The phone app.** It signs in to the cloud alone. Use the browser on your phone.
 - **Several people in one company.** Each account has its own.

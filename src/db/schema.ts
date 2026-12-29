@@ -64,6 +64,18 @@ export const logins = pgTable("logins", {
   changedAt: now("changed_at"),
 });
 
+/** Phones signed in to a self-hosted server (rule 44): what they show instead of a cookie, kept as a hash. */
+export const loginTokens = pgTable(
+  "login_tokens",
+  {
+    tokenHash: text("token_hash").primaryKey(),
+    userId: text("user_id").notNull(),
+    createdAt: now("created_at"),
+    lastSeenAt: now("last_seen_at"),
+  },
+  (t) => [index("login_tokens_user").on(t.userId)],
+);
+
 export const workspaces = pgTable("workspaces", {
   id: id(),
   ownerId: text("owner_id").notNull().unique(), // one workspace per human for now

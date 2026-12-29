@@ -357,6 +357,7 @@ export async function accountDelete(user: { id: string; email: string | null; na
   const db = await getDb();
   await db.delete(s.users).where(eq(s.users.id, user.id));
   // On a self-hosted server the sign-in is ours to delete as well; the owner's comes from the settings and starts anew.
+  await db.delete(s.loginTokens).where(eq(s.loginTokens.userId, user.id));
   if (user.id !== LOGIN.owner) await db.delete(s.logins).where(eq(s.logins.userId, user.id));
 }
 

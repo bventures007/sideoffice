@@ -1,5 +1,5 @@
 import { randomBytes, randomUUID, scrypt, timingSafeEqual } from "node:crypto";
-import { and, asc, eq, gt, ne, sql } from "drizzle-orm";
+import { and, asc, desc, eq, gt, inArray, lt, ne, sql } from "drizzle-orm";
 import { getDb, schema as s } from "@/db";
 import { selfHost } from "../self-host";
 import { type Ctx, OpsError, act, hash, msg } from "./base";
@@ -10,7 +10,7 @@ import { accountPause } from "./operator";
 // ---------- The built-in sign-in of a self-hosted server (rule 44) ----------
 
 /** `free` wrong tries cost nothing; from then on one waits, twice as long each time, at most `maxWaitSeconds`. */
-export const LOGIN = { owner: "self-host-owner", minPassword: 12, free: 5, maxWaitSeconds: 60, linkDays: 7 };
+export const LOGIN = { owner: "self-host-owner", minPassword: 12, free: 5, maxWaitSeconds: 60, linkDays: 7, /** A phone not opened for this long signs in again; and how many one person may have. */ phoneDays: 180, phones: 10 };
 
 /** Written into each hash, so a later, stronger setting still reads the old ones. */
 const COST = { log2N: 16, r: 8, p: 1 };
@@ -93,6 +93,58 @@ export async function loginHolds(userId: string, since: Date | undefined) {
   return Boolean(row && since && since.getTime() >= Math.floor(row.changedAt.getTime() / 1000) * 1000);
 }
 
+// ---------- The phone app, signed in to this server ----------
+
+/** Signs a phone in: the same check and the same brake as the page, answered with a token the app keeps. It is stored as a hash. */
+export async function loginPhone(email: string, password: string): Promise<{ token: string } | { refused: "wrong" | "wait" }> {
+  const answer = await loginCheck(email, password);
+  if ("refused" in answer) return answer;
+  const userId = answer.user.id;
+  const db = await getDb();
+  const token = randomBytes(32).toString("base64url");
+  await db.insert(s.loginTokens).values({ tokenHash: hash(token), userId, createdAt: new Date() });
+  // The phones not seen for longest make room, and what ran out goes.
+  const kept = await db.select({ h: s.loginTokens.tokenHash }).from(s.loginTokens).where(eq(s.loginTokens.userId, userId)).orderBy(desc(s.loginTokens.lastSeenAt), desc(s.loginTokens.createdAt)).limit(1000);
+  const drop = kept.slice(LOGIN.phones).map((r) => r.h);
+  if (drop.length) await db.delete(s.loginTokens).where(inArray(s.loginTokens.tokenHash, drop));
+  await db.delete(s.loginTokens).where(lt(s.loginTokens.lastSeenAt, phoneIdle()));
+  return { token };
+}
+
+const phoneIdle = () => new Date(Date.now() - LOGIN.phoneDays * 86_400_000);
+
+/** Who a phone's token stands for, or null. A changed password and a closed account end it like any session (`loginHolds`). */
+export async function loginPhoneUser(token: string) {
+  if (!selfHost()) return null;
+  const db = await getDb();
+  const [row] = await db
+    .select({ userId: s.loginTokens.userId, createdAt: s.loginTokens.createdAt, lastSeenAt: s.loginTokens.lastSeenAt, email: s.logins.email })
+    .from(s.loginTokens)
+    .innerJoin(s.logins, eq(s.logins.userId, s.loginTokens.userId))
+    .where(and(eq(s.loginTokens.tokenHash, hash(token)), gt(s.loginTokens.lastSeenAt, phoneIdle())));
+  if (!row || !(await loginHolds(row.userId, row.createdAt))) return null;
+  // Once an hour is enough to know that the phone is still there.
+  if (row.lastSeenAt.getTime() < Date.now() - 3_600_000) await db.update(s.loginTokens).set({ lastSeenAt: new Date() }).where(eq(s.loginTokens.tokenHash, hash(token)));
+  return { id: row.userId, email: row.email, name: null, verified: true, signedInAt: row.createdAt };
+}
+
+/** The phone signs out: its token is void at once. */
+export async function loginPhoneEnd(token: string) {
+  if (!selfHost()) return;
+  const db = await getDb();
+  await db.delete(s.loginTokens).where(eq(s.loginTokens.tokenHash, hash(token)));
+}
+
+/**
+ * Of these phones, those whose person signed in there since their password was last set, so a lost phone also stops
+ * hearing about decisions once the password is changed or the account closed. In the cloud all of them.
+ */
+async function loginPhonesHeld<T extends { userId: string; lastSeenAt: Date }>(phones: T[]): Promise<T[]> {
+  if (!selfHost() || !phones.length) return phones;
+  const held = await Promise.all(phones.map((p) => loginHolds(p.userId, p.lastSeenAt)));
+  return phones.filter((_, i) => held[i]);
+}
+
 // ---------- Further accounts, by a link the owner hands on ----------
 
 function ownerOnly(userId: string) {
@@ -158,3 +210,6 @@ export const loginClose = act(async function loginClose(ctx: Ctx, userId: string
   for (const id of await companiesOf(target)) await accountPause(id, "system", true);
   await journalWrite(ctx, "decision", msg(ctx).loginClosed, { email: freeText(row.email) }, { type: "login.closed", refs: [{ kind: "login", key: target }] });
 });
+
+// Used by other areas.
+export { loginPhonesHeld };
