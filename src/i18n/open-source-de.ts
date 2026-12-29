@@ -35,7 +35,7 @@ export const openSourceDe: OpenSource = {
     ["Was erlaubt die Lizenz?", "Es ist die GNU AGPL, Version 3. Du darfst den Code nutzen, ändern und weitergeben, auch in einer Firma. Änderst du ihn und lässt andere deine Fassung über ein Netz nutzen, bietest du ihnen deren Quellcode an. Name und Logo gehören nicht dazu."],
     ["Haltet ihr etwas zurück?", "Keine Funktion des Büros. Was fehlt, gehört zu unserem eigenen Dienst, etwa unsere Verträge und unsere Werbefilme. Die Handy-App gibt es fertig von uns, und sie arbeitet mit deinem Server."],
     ["Meldet mein Server etwas an euch?", "Nein. Es gibt keine Besuchsstatistik und kein Konto bei uns. Er spricht mit anderen Diensten nur, wo du sie verbindest. Nachrichten an die Handy-App laufen über Expo und Apple oder Google; das kannst du abschalten."],
-    ["Kann ich mithelfen?", "Ja. Ein Stern, eine Meldung, was nicht klappt, und eine Idee helfen alle. Auch Code ist willkommen; größere Änderungen beginnen mit einem Gespräch auf GitHub."],
+    ["Kann ich mithelfen?", "Ja. Ein Stern, eine Meldung, was nicht klappt, und eine Idee helfen alle. Code von anderen nehmen wir noch nicht an; dafür klären wir gerade die Bedingungen."],
   ] },
   close: { h2: "Schau hinein.", issues: "Etwas melden oder vorschlagen" },
 };

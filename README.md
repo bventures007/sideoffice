@@ -78,7 +78,7 @@ This needs Node.js 22 and pnpm, and no database: one is built in for development
 
 ## Contributing
 
-If SideOffice helps you, a star helps others find it. Reports and ideas are welcome. Code from others needs a short agreement first: [CONTRIBUTING.md](CONTRIBUTING.md).
+If SideOffice helps you, a star helps others find it. Reports and ideas are welcome. We do not take in code from others yet: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 

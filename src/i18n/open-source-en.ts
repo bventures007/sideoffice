@@ -35,7 +35,7 @@ export const openSourceEn = {
     ["What does the licence allow?", "It is the GNU AGPL, version 3. You may use, change and pass on the code, also in a company. If you change it and let others use your version over a network, you offer them its source code. The name and the logo are not part of it."],
     ["Is something held back?", "No feature of the office. What is missing belongs to our own service, such as our contracts and our advertising films. The phone app is ready to install from us and works with your server."],
     ["Does my server report anything to you?", "No. There are no visit statistics and no account with us. It talks to other services only where you connect them, and messages to the phone app pass through Expo and Apple or Google, which you can switch off."],
-    ["Can I help?", "Yes. A star, a report of what does not work and an idea all help. Code is welcome too; larger changes start with a conversation on GitHub."],
+    ["Can I help?", "Yes. A star, a report of what does not work and an idea all help. We do not take in code from others yet; we are still settling the terms for it."],
   ] },
   close: { h2: "Have a look inside.", issues: "Report or suggest something" },
 };
