@@ -58,6 +58,11 @@ header.pub-head {
     text-decoration: none;
     white-space: nowrap;
   }
+  a.ph-star {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
   a.ph-link:hover {
     color: var(--brand-text);
   }
@@ -128,6 +133,12 @@ header.pub-head {
   /* Below this the German links leave no room for the line under the name. */
   @media (max-width: 959px) {
     .ph-tagline {
+      display: none;
+    }
+  }
+  /* The page behind "Open source" has it too. */
+  @media (max-width: 1099px) {
+    .ph-account > a.ph-star {
       display: none;
     }
   }

@@ -1,0 +1,25 @@
+name: Something does not work
+description: Something does not work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please leave out personal data, keys and anything from your journal. Everyone can read this.
+  - type: textarea
+    id: what
+    attributes:
+      label: "What did you do, what did you expect, and what happened?"
+    validations:
+      required: true
+  - type: textarea
+    id: version
+    attributes:
+      label: "Which version (the commit, `git rev-parse --short HEAD`), and how do you run it?"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: "What the server says (`docker compose logs web`, inside `docker/`), if it helps"
+    validations:
+      required: false

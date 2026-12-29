@@ -2,6 +2,7 @@ import { withOfficeEn } from "./with-office-en";
 import { coachesEn } from "./coaches-en";
 import { BRAND } from "@/core/brand";
 import { planOf, PRO_REGULAR_PRICE, type ProReason, TRIAL } from "@/core/plans";
+import { openSourceEn } from "./open-source-en";
 import { simpleEn } from "./simple-en";
 import { homeEn } from "./home-en";
 import { storyEn } from "./story-en";
@@ -4086,6 +4087,7 @@ export const en = {
     mandate: "Your expectation",
     saveMandate: "Save expectation",
   },
+  openSource: openSourceEn,
   simple: simpleEn,
   home: homeEn,
   story: storyEn,

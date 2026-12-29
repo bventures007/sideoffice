@@ -1,7 +1,7 @@
 import { selfHost } from "@/core/self-host";
 import { sourceUrl } from "@/core/source-code";
 import Link from "next/link";
-import { Globe } from "lucide-react";
+import { Globe, Star } from "lucide-react";
 import { ArrivalLink } from "@/components/ArrivalLink";
 import { HomeLink } from "@/components/HomeLink";
 import { PublicMark } from "@/components/PublicMark";
@@ -35,19 +35,21 @@ function Wordmark({ href, tagline }: { href: string; tagline?: string }) {
 
 /**
  * The one header of every public page: the same three links, sign-in and call to action everywhere, sticky at the top.
- * No AI is named in it: the three an office connects to stand side by side in the footer. `here` marks the page one is
+ * Open source and the repository join them once `SOURCE_URL` says where it is. No AI is named in it: the three an office connects to stand side by side in the footer. `here` marks the page one is
  * on. `story` is only for the story pages: signing up from one of them carries its key (`core/story.ts`).
  */
-export async function PublicHeader({ here, story }: { here?: "how" | "pricing"; story?: Story } = {}) {
+export async function PublicHeader({ here, story }: { here?: "how" | "pricing" | "source"; story?: Story } = {}) {
   const { t } = await getI18n();
   const p = await localePrefix();
   const n = t.landing.nav;
   // On a self-hosted server (rule 44) only the help and the library are left of the public pages.
   if (selfHost()) return <header className="pub-head"><div className={`${wrap} ph-bar`}><Wordmark href="/desk" /></div></header>;
+  const source = sourceUrl();
   const nav = [
     { href: `${p}/#case`, text: t.home.proof.nav },
     { href: `${p}/how-it-works`, text: t.simple.nav.how, current: here === "how" },
     { href: `${p}/pricing`, text: n.pricing, current: here === "pricing" },
+    ...(source ? [{ href: `${p}/open-source`, text: t.openSource.nav, current: here === "source" }] : []),
   ];
   const join = story ? `/login?${STORY_PARAM}=${story}` : "/login";
   const action = t.simple.nav.cta;
@@ -59,6 +61,7 @@ export async function PublicHeader({ here, story }: { here?: "how" | "pricing"; 
           {nav.map((l) => <Link key={l.href} href={l.href} className="ph-link" aria-current={l.current ? "page" : undefined}>{l.text}</Link>)}
         </nav>
         <div className="ph-account">
+          {source && <a href={source} target="_blank" rel="noreferrer" className="ph-link ph-star" aria-label={t.openSource.star}><Star size={15} aria-hidden />GitHub</a>}
           <ArrivalLink href="/login" className="ph-link">{t.common.signIn}</ArrivalLink>
           <ArrivalLink href={join} className="ph-cta">{action}</ArrivalLink>
           <PublicMenu join={join} links={nav} signIn={t.common.signIn} cta={action} label={n.label} />
@@ -80,7 +83,7 @@ export async function PublicFooter({ path, storyPage }: { storyPage?: boolean; p
   const stores = storeLinks();
   const source = sourceUrl();
   const cols: [string, [string, string][]][] = [
-    [n.product, [[`${p}/how-it-works`, t.simple.nav.how], [`${p}/heartbeat`, t.story.common.footer.heartbeat], [`${p}/decide`, t.story.common.footer.decide], [`${p}/how-it-works#stays`, t.simple.nav.office], [`${p}/library`, n.library], [`${p}/pricing`, n.pricing], [`${p}/coaches`, t.coaches.footer]]],
+    [n.product, [[`${p}/how-it-works`, t.simple.nav.how], [`${p}/heartbeat`, t.story.common.footer.heartbeat], [`${p}/decide`, t.story.common.footer.decide], [`${p}/how-it-works#stays`, t.simple.nav.office], [`${p}/library`, n.library], [`${p}/pricing`, n.pricing], [`${p}/coaches`, t.coaches.footer], ...(source ? [[`${p}/open-source`, t.openSource.nav] as [string, string]] : [])]],
     [t.home.integrations, WITH_AGENTS.map((a) => [`${p}/with/${a}`, l.withAi.names[a]] as [string, string])],
     [n.help, [[`${p}/docs`, n.docsFull], [`${p}/docs/connections`, n.connect], [stores.ios, t.mobileApp.iphoneApp], ...(stores.android ? [[stores.android, t.mobileApp.androidApp] as [string, string]] : []), ...(source ? [[source, t.common.source] as [string, string]] : [])]],
     [n.legal, [[`${p}/imprint`, legal(locale).footer.imprint], [`${p}/privacy`, legal(locale).footer.privacy], [`${p}/terms`, legal(locale).footer.terms], [`${p}/dpa`, legal(locale).footer.dpa], [`${p}/data-act`, legal(locale).footer.dataAct]]],

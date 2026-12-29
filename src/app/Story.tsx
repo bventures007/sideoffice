@@ -10,6 +10,7 @@ import {
   NotebookPen,
   Plug,
   Plus,
+  Star,
 } from "lucide-react";
 import { DemoSlides } from "./DemoSlides";
 import { StoryDemo } from "./StoryDemo";
@@ -17,6 +18,7 @@ import { Analytics } from "@/components/Analytics";
 import { ArrivalLink } from "@/components/ArrivalLink";
 import { StoreLine } from "@/components/MobileApps";
 import { PublicFooter, PublicHeader } from "@/components/Public";
+import { sourceUrl } from "@/core/source-code";
 import { STORIES, STORY_PARAM, type Story } from "@/core/story";
 import { getI18n, localePrefix } from "@/i18n";
 import { publicMeta } from "@/lib/public";
@@ -69,6 +71,7 @@ export async function StoryPage({ story }: { story: Story }) {
   const film = filmOf(story, locale);
   const cta = t.simple.hero.cta;
   const join = `/login?${STORY_PARAM}=${story}`;
+  const source = sourceUrl();
   const steps = [Plug, NotebookPen, Inbox];
   const stores = <>{t.mobileApp.title}: <StoreLine t={t} /></>;
   const start = (
@@ -166,6 +169,21 @@ export async function StoryPage({ story }: { story: Story }) {
         {real && <OfficeViews t={h.desktop} locale={locale} join={join} action={cta} />}
 
         {real && <CaseStudy t={h.proof} />}
+
+        {/* Once the code is public: that one can run all of it oneself. */}
+        {real && source && (
+          <section id="open-source" className="wrap night">
+            <div className="center">
+              <p className="eyebrow"><i />{t.openSource.nav}</p>
+              <h2>{t.openSource.band.title}<span>.</span></h2>
+              <p className="lead">{t.openSource.band.lead}</p>
+            </div>
+            <div className="actions">
+              <a href={source} target="_blank" rel="noreferrer" className="btn outline-btn"><Star size={17} aria-hidden />{t.openSource.star}</a>
+              <Link href={`${p}/open-source`} className="more">{t.openSource.band.more}<ArrowRight size={17} aria-hidden /></Link>
+            </div>
+          </section>
+        )}
 
         {/* The invented night stands on the other two stories only: beside the real company it would compete with it. */}
         {!real && (

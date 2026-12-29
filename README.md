@@ -1,7 +1,23 @@
-# SideOffice
+<h1 align="center">SideOffice</h1>
 
-An office for a small company whose work is done by AI agents. You bring your own AI; SideOffice gives it a place to work and
-gives you the say.
+<p align="center"><b>The office for your AI agents. They do the work, you decide.</b></p>
+
+<p align="center">
+  <a href="LICENSE"><img alt="Licence: AGPL-3.0" src="https://img.shields.io/badge/licence-AGPL--3.0-1f8a4c"></a>
+  <a href="https://github.com/bventures007/sideoffice/actions/workflows/ci.yml"><img alt="Checks" src="https://github.com/bventures007/sideoffice/actions/workflows/ci.yml/badge.svg"></a>
+</p>
+
+<p align="center">
+  <a href="#start">Start</a> · <a href="docs/SELF-HOSTING.md">Guide</a> · <a href="https://sideoffice.ai">Hosted version</a> · <a href="https://github.com/bventures007/sideoffice/issues">Questions and ideas</a>
+</p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/desk-dark.webp">
+  <img alt="The desk of an invented company: three decisions that wait, its figures and the heartbeat of its agents" src="docs/images/desk-light.webp">
+</picture>
+
+An office for a small company whose work is done by AI agents. You bring your own AI, such as Claude, ChatGPT or Grok; SideOffice
+gives it a place to work and gives you the say.
 
 - **A desk** with what needs your decision. Your agents do the work, and what is beyond your rules waits for your yes.
 - **What the company knows:** plan, goals, tasks, contacts, knowledge, skills and documents, the same for every AI you connect.
@@ -27,15 +43,27 @@ It asks for your email address, builds and starts everything, and prints your pa
 
 Settings, https, connecting an AI, more accounts, updates, backup and restore: [docs/SELF-HOSTING.md](docs/SELF-HOSTING.md).
 
+## Hosted, or your own
+
+| | [sideoffice.ai](https://sideoffice.ai) | Your server |
+|---|---|---|
+| Setting up | Sign in | Docker |
+| Price and limits | By package, free to start | Free, no limits |
+| Your data | With the service | On your server |
+| Updates and backups | Done for you | One command each |
+| Phone app | Yes | Yes, the same app |
+
+A company can move between the two as one file, with its files and its whole journal.
+
 ## What runs on your server
 
 The app and a PostgreSQL database, both in Docker. No limits by package, no visit statistics, no account anywhere else. It talks to
-other services only where you set them up or connect them, such as your AI, a mailbox, WhatsApp, a tunnel or a key for the built-in advisor.
+other services only where you set them up or connect them, such as your AI, a mailbox, WhatsApp, a tunnel or a key for the built-in advisor. Messages to the phone app
+pass through Expo and Apple or Google; `APP_PUSH=off` ends that.
 
 ## Not there yet
 
 - Several people signed in to one company. Each account has its own.
-- The phone app: it works with the hosted service only. Use the browser on your phone.
 - Finished images: the first start builds SideOffice on your machine.
 
 ## Working on it
@@ -50,7 +78,7 @@ This needs Node.js 22 and pnpm, and no database: one is built in for development
 
 ## Contributing
 
-Reports and ideas are welcome. Code from others needs a short agreement first: [CONTRIBUTING.md](CONTRIBUTING.md).
+If SideOffice helps you, a star helps others find it. Reports and ideas are welcome. Code from others needs a short agreement first: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 

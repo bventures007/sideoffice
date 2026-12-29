@@ -288,3 +288,18 @@ test("The phone app signs in with a token of this server, which signing out, a n
   expect(await (await session.GET()).json()).toMatchObject({ own: false });
   expect(await home(fresh)).toBe(401);
 });
+
+test("The page about running it oneself, and what leads to it, is there only once the code is", async () => {
+  vi.stubEnv("SELF_HOST", "");
+  const { PUBLIC } = await import("@/lib/public-paths");
+  const { sourceUrl } = await import("../source-code");
+  vi.stubEnv("SOURCE_URL", "");
+  expect(PUBLIC.test("/open-source")).toBe(true);
+  expect(sourceUrl()).toBeNull();
+  vi.stubEnv("SOURCE_URL", "https://github.com/example/office");
+  expect(sourceUrl()).toBe("https://github.com/example/office");
+  const { proxy } = await import("@/proxy");
+  const { NextRequest } = await import("next/server");
+  vi.stubEnv("SELF_HOST", "1");
+  expect(proxy(new NextRequest("https://office.example.com/de/open-source")).headers.get("location")).toBe("https://office.example.com/desk");
+});

@@ -1,0 +1,13 @@
+name: An idea or a wish
+description: An idea or a wish
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: Please leave out personal data, keys and anything from your journal. Everyone can read this.
+  - type: textarea
+    id: what
+    attributes:
+      label: "What would you like to be able to do, and why?"
+    validations:
+      required: true

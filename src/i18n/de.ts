@@ -3,6 +3,7 @@ import { coachesDe } from "./coaches-de";
 import { BRAND } from "@/core/brand";
 import { planOf, PRO_REGULAR_PRICE, TRIAL } from "@/core/plans";
 import type { Dict } from "./en";
+import { openSourceDe } from "./open-source-de";
 import { simpleDe } from "./simple-de";
 import { homeDe } from "./home-de";
 import { storyDe } from "./story-de";
@@ -4076,6 +4077,7 @@ export const de: Dict = {
     mandate: "Deine Erwartung",
     saveMandate: "Erwartung speichern",
   },
+  openSource: openSourceDe,
   simple: simpleDe,
   home: homeDe,
   story: storyDe,

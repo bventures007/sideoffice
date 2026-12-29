@@ -1,0 +1,82 @@
+/* The page about running it oneself, on home.css's palette. */
+.os-hero {
+  padding-top: clamp(4rem, 8vw, 7rem);
+}
+.os-hero .h-h2 {
+  max-width: 14em;
+}
+.os .h-copy {
+  margin: 0;
+}
+.os .h-copy code {
+  display: block;
+  -webkit-line-clamp: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.os-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.os-steps span {
+  color: var(--h-live);
+  font: 500 0.9rem var(--font-geist-mono), monospace;
+}
+.os-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  line-height: 1.5;
+}
+.os-table th,
+.os-table td {
+  padding: 1rem 1.5rem 1rem 0;
+  border-bottom: 1px solid var(--h-line);
+  vertical-align: top;
+}
+.os-table th {
+  font-weight: 600;
+}
+.os-table tbody td {
+  color: var(--h-mute);
+}
+.os-move {
+  margin: 0;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+}
+.os-close {
+  margin-top: 0;
+  border-bottom: 0;
+}
+.os-close .h-act {
+  margin-top: 0;
+}
+/* On a phone each row stands as a small block, its columns named in it. */
+@media (max-width: 640px) {
+  .os-table thead {
+    display: none;
+  }
+  .os-table tr,
+  .os-table tbody th,
+  .os-table tbody td {
+    display: block;
+  }
+  .os-table tr {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--h-line);
+  }
+  .os-table tbody th,
+  .os-table tbody td {
+    padding: 0.15rem 0;
+    border: 0;
+  }
+  .os-table td[data-label]::before {
+    content: attr(data-label) ": ";
+    color: var(--h-ink);
+  }
+}
