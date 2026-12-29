@@ -24,7 +24,7 @@ Every documentation page and skill is also plain text (`…/md`), `/llms.txt` li
 models, and `sitemap.ts` lists every public page. A new public page goes into the sitemap and the proxy's
 list; every public page carries the one header and footer (`src/components/Public.tsx`; **open source** (`/open-source`, texts in
 `src/i18n/open-source-*.ts`): how to run the office oneself and what differs, a section on the landing page and the links to GitHub are there only while
-`SOURCE_URL` is set, so nothing leads to a repository nobody can open; no count of stars is shown; the header's
+`sourceUrl()` names a repository (it does since 2026-12-29), so nothing leads to a repository nobody can open; no count of stars is shown; the header's
 look in `public-header.css`: Case study (the landing page's section), How it works and Pricing, the same targets
 everywhere, the current page marked, under the name from 960px the line "Headquarters for your AI-run business" (`landing.nav.tagline`; it names no AI and does not repeat the landing page's headline), sign-in and the call to action on the right; no AI is named there, Grok Bot, Claude
 and ChatGPT stand side by side under Integrations in the footer. One breakpoint, 860px, shows either the links or the

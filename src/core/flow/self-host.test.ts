@@ -293,6 +293,8 @@ test("The page about running it oneself, and what leads to it, is there only onc
   vi.stubEnv("SELF_HOST", "");
   const { PUBLIC } = await import("@/lib/public-paths");
   const { sourceUrl } = await import("../source-code");
+  vi.stubEnv("SOURCE_URL", undefined);
+  expect(sourceUrl()).toMatch(/^https:\/\/github\.com\//);
   vi.stubEnv("SOURCE_URL", "");
   expect(PUBLIC.test("/open-source")).toBe(true);
   expect(sourceUrl()).toBeNull();

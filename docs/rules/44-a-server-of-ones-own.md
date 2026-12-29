@@ -50,5 +50,5 @@ there, swaps, and swaps back when the server does not start with it. It is not a
 
 **Help.** A section true only in the cloud, or only on a server of one's own, carries `only` in `src/docs/` ("cloud", "own").
 
-**Link to the source** (`sourceUrl`, `SOURCE_URL`): shown on the sign-in page, in the account menu and in the footer once an address is
+**Link to the source** (`sourceUrl`, `SOURCE_URL`; unset it is the public repository, set but empty there is none): shown on the sign-in page, in the account menu and in the footer once an address is
 set, in the cloud as well, where it also opens the page `/open-source` (rule 22); nothing without one.
