@@ -94,7 +94,8 @@ export function SetupView({ x, ai, phase, guide, start, feed, open, needs, needH
         <div>
           <p className="text-xs text-mute">{x.stepOf(phase === "dock" ? 1 : 2)}</p>
           <h2 className="text-lg font-medium">{phase === "dock" ? x.dockTitle(ai) : x.startTitle}</h2>
-          <p className="mt-1 text-mute">{phase === "dock" ? x.dockHint : x.startHint(ai)}</p>
+          {/* Where a cloud AI cannot reach this address, the guide says what to do first. */}
+          {!(phase === "dock" && guide.noCloudAi) && <p className="mt-1 text-mute">{phase === "dock" ? x.dockHint : x.startHint(ai)}</p>}
         </div>
         {phase === "dock" ? <ConnectGuide {...guide} /> : (
           <div className="card flex flex-col gap-3">

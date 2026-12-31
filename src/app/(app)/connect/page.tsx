@@ -15,6 +15,7 @@ import { WORK_CONTRACT, accessReach, aiUsage, coachSeatsOf, agentRoom, checkinLa
 import { Discipline } from "@/components/Discipline";
 import { UsageCard } from "@/components/Usage";
 import { origin } from "@/lib/origin";
+import { noCloudAi } from "@/core/out-of-reach";
 import { requireWorkspace } from "@/lib/session";
 import { askCheckin, coachAreas, coachEnd, coachInviteSend, createInvitation, endShadow, startRehearsal, switchCofounder, renameToken, revokeInvitation, revokeToken, saveNudge, scopeInvitation, scopeToken, testNudge, toolsToken } from "../actions";
 import { Expert, Row, Status, Tag } from "@/components/List";
@@ -138,6 +139,7 @@ export default async function ConnectPage({ searchParams }: { searchParams: Prom
         key={ai ?? "none"}
         initial={ai}
         mcpUrl={`${base}/api/mcp`}
+        noCloudAi={noCloudAi(base)}
         connector={connector}
         team={roles.map((r) => ({ name: r.name, connector: memberConnectorName(r.name), url: `${base}/api/mcp/${r.key}` }))}
         t={{ ...x.guide, copy: t.common.copy }}

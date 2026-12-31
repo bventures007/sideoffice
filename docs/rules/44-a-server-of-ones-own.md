@@ -13,7 +13,8 @@ configuration, so it never goes into the image).
 
 **Sign-in** (`src/core/ops/logins.ts`, table `logins`): the owner's account, `LOGIN.owner`, comes from `SELF_HOST_ADMIN_EMAIL` and
 `SELF_HOST_ADMIN_PASSWORD` and is made or brought in line by `loginSetup` before the server answers anybody
-(`src/instrumentation.ts`); a wrong setting stops the start. No open set-up page and no registration: anyone else
+(`selfHostStart`, called by `src/instrumentation.ts`); a wrong setting stops the start. So does a database that does not answer within a minute
+(`dbReady` tries again until then): the process ends, and Docker starts it anew. No open set-up page and no registration: anyone else
 comes in by a link the owner makes under Settings › Company (`loginInvite`, a week, once, kept as a hash and shown once, as
 there may be no mail server) and sets a password with it (`/login/set/<code>`, `loginAccept`). Each person has a company of
 their own. `loginClose` voids password and link and pauses the person's companies (`accountPause`), so their AIs stop too;
@@ -47,6 +48,13 @@ phone app's stores yet, no advisor without a key. A new link to the operator, a 
 **Backup of the whole server** (`docker/backup.sh`, `docker/restore.sh`): database and files in one archive, without
 `SECRETS_KEY`, but with a mark of it, so a restore under another key is refused. A restore reads everything in beside what is
 there, swaps, and swaps back when the server does not start with it. It is not a company's backup (rule 25).
+
+**An AI in the cloud needs a public https address.** Where the page was opened under another (`outOfReach`, `src/core/out-of-reach.ts`),
+the connect guide shows what is missing (tunnel, domain) and the agents on a computer of their own instead of its steps (`noCloudAi`).
+
+**Version.** `docker/start.sh` hands the commit to the build, which writes `build-info.json` as the cloud's deploy job does (`src/lib/build.ts`).
+
+**Settings** are explained in `docker/.env.example`; a new one a self-hosted server can use goes there as well as into the root's `.env.example`.
 
 **Help.** A section true only in the cloud, or only on a server of one's own, carries `only` in `src/docs/` ("cloud", "own").
 

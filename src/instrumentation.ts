@@ -10,11 +10,8 @@ export async function register() {
   if (process.env.NEXT_RUNTIME !== "nodejs") return;
   // A self-hosted server (rule 44) makes its one account before it answers anybody, and is its own scheduler.
   if (selfHost()) {
-    const { loginSetup } = await import("@/core/ops");
-    const { clockStart } = await import("@/core/clock");
-    const account = await loginSetup();
-    console.log(`Self-hosted: the account of SELF_HOST_ADMIN_EMAIL is ${account === "created" ? "made" : account === "changed" ? "brought in line with the settings" : "unchanged"}.`);
-    clockStart();
+    const { selfHostStart } = await import("@/core/self-host-start");
+    await selfHostStart();
   }
   void (async () => {
     const ops = await import("@/core/ops");

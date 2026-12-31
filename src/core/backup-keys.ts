@@ -12,9 +12,12 @@ import { EMAIL_KEY, isObj, journalOpen, refDigest } from "./ops/journal";
  */
 export const BACKUP_PASSWORD = { min: 12, max: 200 };
 
-/** Why a backup's keys stay shut: it wants its password, that was the wrong one, or it belongs to another server. */
+/**
+ * Why a backup is not put back, where the page has words of its own for it: it wants its password, that was the wrong one,
+ * it belongs to another server, or its company is still here.
+ */
 export class BackupLocked extends OpsError {
-  constructor(readonly reason: "password" | "wrong" | "foreign", message: string) { super(message); }
+  constructor(readonly reason: "password" | "wrong" | "foreign" | "exists", message: string) { super(message); }
 }
 
 type Row = Record<string, unknown>;

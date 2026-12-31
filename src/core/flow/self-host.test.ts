@@ -163,6 +163,17 @@ test("In production files lie on the local disk, and only here", async () => {
   rmSync(dir, { recursive: true });
 });
 
+test("A start that fails ends the process, so Docker starts it again", async () => {
+  const { selfHostStart } = await import("../self-host-start");
+  const exit = vi.spyOn(process, "exit").mockImplementation((() => {}) as never);
+  const said = vi.spyOn(console, "error").mockImplementation(() => {});
+  await selfHostStart(() => Promise.reject(new Error("CONNECT_TIMEOUT")));
+  expect(exit).toHaveBeenCalledExactlyOnceWith(1);
+  expect(said).toHaveBeenCalled();
+  exit.mockRestore();
+  said.mockRestore();
+});
+
 test("Cookies need https, but for a self-hosted server whose own address is http", async () => {
   const { secureCookies } = await import("@/lib/session");
   vi.stubEnv("NODE_ENV", "production");

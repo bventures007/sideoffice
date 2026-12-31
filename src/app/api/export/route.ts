@@ -7,7 +7,7 @@ import { requireActive } from "@/lib/session";
 async function archive(password?: string) {
   const { ctx } = await requireActive();
   const day = new Date().toISOString().slice(0, 10);
-  return new Response(backupArchive(await exportWorkspace(ctx, { password })), { headers: { "content-type": "application/zip", "content-disposition": `attachment; filename="${BRAND_SLUG}-backup-${day}.zip"`, "cache-control": "no-store" } });
+  return new Response(backupArchive(await exportWorkspace(ctx, { password })), { headers: { "content-type": "application/zip", "content-disposition": `attachment; filename="${BRAND_SLUG}-backup-${day}${password === undefined ? "" : "-with-password"}.zip"`, "cache-control": "no-store" } });
 }
 
 export const GET = () => archive();

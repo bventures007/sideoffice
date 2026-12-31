@@ -15,8 +15,15 @@ async function open(): Promise<DB> {
     const { default: postgres } = await import("postgres");
     const { drizzle } = await import("drizzle-orm/postgres-js");
     const { migrate } = await import("drizzle-orm/postgres-js/migrator");
-    const db = drizzle(postgres(url), { schema });
-    await migrate(db, { migrationsFolder });
+    const client = postgres(url);
+    const db = drizzle(client, { schema });
+    try {
+      await migrate(db, { migrationsFolder });
+    } catch (e) {
+      // Whoever tries again opens connections of their own.
+      void client.end({ timeout: 0 }).catch(() => {});
+      throw e;
+    }
     return db as unknown as DB;
   }
   // Without DATABASE_URL: embedded Postgres (PGlite) for local development and tests.
@@ -48,6 +55,24 @@ const scope = new AsyncLocalStorage<Scope>();
 export function getDb(): Promise<DB> {
   const running = scope.getStore();
   return running ? Promise.resolve(running.tx) : (g.__db ??= open());
+}
+
+/**
+ * The database once it answers, for a start that comes before it (rule 44): opening and migrating is tried again, with
+ * longer and longer waits, until `forMs` have passed; then the last error is thrown. A failed try is not kept.
+ */
+export async function dbReady(forMs = 60_000, connect: () => Promise<DB> = open): Promise<DB> {
+  const until = Date.now() + forMs;
+  for (let wait = 1000; ; wait = Math.min(wait * 2, 10_000)) {
+    try {
+      return await (g.__db ??= connect());
+    } catch (e) {
+      g.__db = undefined;
+      if (Date.now() + wait > until) throw e;
+      console.warn(`The database is not ready, trying again in ${wait / 1000} s:`, e instanceof Error ? ((e.cause as Error | undefined)?.message ?? e.message) : e);
+      await new Promise((r) => setTimeout(r, wait));
+    }
+  }
 }
 
 /**

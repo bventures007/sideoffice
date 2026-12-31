@@ -5,6 +5,8 @@ services:
     build:
       context: ..
       dockerfile: docker/Dockerfile
+      args:
+        BUILD_COMMIT: ${BUILD_COMMIT:-}
     image: sideoffice-self-hosted
     init: true
     restart: unless-stopped

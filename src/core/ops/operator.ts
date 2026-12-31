@@ -315,7 +315,8 @@ async function demoSeed(workspaceId: string, locale: Locale) {
     for (const st of await journeyList(workspaceId)) await journeyConfirm(owner, st.key);
     await journeyReview(owner, undefined, true);
     const first = new Date(now).toISOString().slice(0, 7);
-    const last = new Date(new Date(now).setUTCMonth(new Date(now).getUTCMonth() + 11)).toISOString().slice(0, 7);
+    // Counted from the first of the month: the 31st of a month without one would fall into the next.
+    const last = new Date(new Date(now).setUTCMonth(new Date(now).getUTCMonth() + 11, 1)).toISOString().slice(0, 7);
     for (const [scenario, start, end] of [["worst", 520, 650], ["base", 650, 900], ["best", 720, 1150]] as const) await kpiTargetsSet(owner, kpiRamp({ kpi: "revenue_per_day", scenario, from: first, to: last, start, end }));
     // Every stage measured by the figure of its step into the next, the way its co-founder set them up with Mara,
     // and further figures where a stage needs them.
@@ -729,7 +730,8 @@ async function demoSeedFrom(workspaceId: string, locale: Locale, c: DemoCompany)
       await journeyStageSave(writer, { key: doorKeys[i], kpi: f.key });
     }
     const first = new Date(now).toISOString().slice(0, 7);
-    const last = new Date(new Date(now).setUTCMonth(new Date(now).getUTCMonth() + 11)).toISOString().slice(0, 7);
+    // Counted from the first of the month: the 31st of a month without one would fall into the next.
+    const last = new Date(new Date(now).setUTCMonth(new Date(now).getUTCMonth() + 11, 1)).toISOString().slice(0, 7);
     for (const scenario of ["worst", "base", "best"] as const) await kpiTargetsSet(owner, kpiRamp({ kpi: c.path.kpi, scenario, from: first, to: last, start: c.path[scenario][0], end: c.path[scenario][1] }));
     // What the company put on its timetable itself; its runs are reported with the others below.
     for (const e of c.timetable ?? []) {

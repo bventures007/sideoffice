@@ -37,7 +37,8 @@ cd sideoffice
 ./docker/start.sh
 ```
 
-It asks for your email address, builds and starts everything, and prints your password. Then open <http://localhost:3000>.
+It asks for your email address, builds and starts everything, and prints your password. Then open <http://localhost:3000>. On Linux Docker often wants
+`sudo`; `docker/.env` and `docker/backups` then belong to root.
 
 **Keep a copy of `docker/.env`.** Without the `SECRETS_KEY` in it, the sealed parts of your data cannot be read, not even from a backup.
 

@@ -3,7 +3,7 @@ import { getDb, schema as s } from "@/db";
 import { eq, and, or, ilike, sql, desc, getTableColumns, ne, inArray, gt, isNull, isNotNull, lt, count, gte } from "drizzle-orm";
 import { plainStart } from "../lives-in";
 import { placesElsewhere } from "../backup-readable";
-import { BACKUP_PASSWORD, keysOpen, keysPack, keysUnpack, sealedBy } from "../backup-keys";
+import { BACKUP_PASSWORD, BackupLocked, keysOpen, keysPack, keysUnpack, sealedBy } from "../backup-keys";
 import { type Locale } from "@/i18n/locales";
 import { BRAND } from "@/core/brand";
 import { thumbKey } from "@/lib/thumbs";
@@ -239,7 +239,7 @@ export async function backupCheck(user: { id: string; email?: string | null; nam
     const [row] = await db.select({ n: sql<number>`count(*)::int` }).from(table).where(eq(table.workspaceId, current.id));
     if (row.n > 0) throw inUse;
   }
-  if (backup.workspace.id !== current.id && (await getWorkspace(backup.workspace.id))) throw new OpsError("The company in this backup still exists on this server, under the account it was exported from.");
+  if (backup.workspace.id !== current.id && (await getWorkspace(backup.workspace.id))) throw new BackupLocked("exists", "The company in this backup still exists on this server, under the account it was exported from. Sign in to that account to go on with it. To move it here instead, take a new backup there, delete the company there, and then put that backup back here.");
   return { current, opened, files: new Map((rowsOf(backup, "files") as { storageKey: string; mime: string }[]).map((f) => [f.storageKey, f.mime])) };
 }
 

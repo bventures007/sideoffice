@@ -1,4 +1,5 @@
 import { selfHost } from "@/core/self-host";
+import { noCloudAi } from "@/core/out-of-reach";
 import { ProButton } from "@/components/Pro";
 import { aheadView, planNotices } from "@/core/ops";
 import type { ProReason } from "@/core/plans";
@@ -974,7 +975,7 @@ export default async function Desk({ searchParams }: { searchParams: Promise<{ p
                   x={x.setupLive}
                   ai={aiName}
                   phase={!connected ? "dock" : briefed ? "live" : "start"}
-                  guide={{ mcpUrl: `${base}/api/mcp`, connector, team: [], firstDay: true, setup: true, start, initial: q.ai, live: { connected, briefed, working: presence.activity === "working" }, t: { ...g, copy: t.common.copy } }}
+                  guide={{ mcpUrl: `${base}/api/mcp`, noCloudAi: noCloudAi(base), connector, team: [], firstDay: true, setup: true, start, initial: q.ai, live: { connected, briefed, working: presence.activity === "working" }, t: { ...g, copy: t.common.copy } }}
                   start={start}
                   feed={feed}
                   open={readiness?.gaps ?? []}

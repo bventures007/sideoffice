@@ -73,6 +73,8 @@ type Texts = {
   teamTitle: string;
   teamHint: string;
   teamNone: string;
+  /** Instead of the steps, where an AI in the cloud cannot reach the address. */
+  outOfReach: { title: string; why: string; tunnel: string; domain: string; guide: string; own: string };
   /** Label of the name to give a member's connector in the AI. */
   teamName: string;
 };
@@ -83,7 +85,7 @@ type Texts = {
  * address and a key made on the spot, and sets itself up. On the first day (`live`) the page re-reads itself
  * and says when the AI has come.
  */
-export function ConnectGuide({ mcpUrl, connector, t, team, initial, firstDay, live, start: given, setup }: {
+export function ConnectGuide({ mcpUrl, connector, t, team, initial, firstDay, live, start: given, setup, noCloudAi }: {
   mcpUrl: string;
   /** The connector's name in the AI; it replaces "{connector}" in the texts. */
   connector: string;
@@ -103,6 +105,8 @@ export function ConnectGuide({ mcpUrl, connector, t, team, initial, firstDay, li
   start?: string;
   /** While running alongside: no desk to unlock at the end, the desk is where the setup is watched. */
   setup?: boolean;
+  /** Set where an AI in the cloud cannot reach this address (`noCloudAi`): the chat apps then say what is missing instead of their steps. */
+  noCloudAi?: { guide: string | null } | null;
 }) {
   const [kind, setKind] = useState<Kind | null>(([...CHATS, ...AGENTS] as string[]).includes(initial ?? "") ? (initial as Kind) : null);
   const fill = (text: string, ai?: string) => text.replaceAll("{connector}", connector).replaceAll("{ai}", ai ?? "");
@@ -146,6 +150,14 @@ export function ConnectGuide({ mcpUrl, connector, t, team, initial, firstDay, li
     );
   }
 
+  const agents = (
+    <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+      {AGENTS.map((k) => (
+        <Tile key={k} onClick={() => setKind(k)} name={t.names[k]} sub={t.subs[k]} />
+      ))}
+    </div>
+  );
+
   if (!kind) {
     // Simple first: the subscription most people already have. Agents that run on a computer of their own are
     // for those who know them, behind a click.
@@ -163,11 +175,7 @@ export function ConnectGuide({ mcpUrl, connector, t, team, initial, firstDay, li
         <p className="text-mute">{t.noConnectors}{firstDay && ` ${t.noConnectorsFirstDay}`}</p>
         <details className="border-t border-line pt-4">
           <summary className="cursor-pointer text-mute hover:text-ink">{t.agentTitle}</summary>
-          <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
-            {AGENTS.map((k) => (
-              <Tile key={k} onClick={() => setKind(k)} name={t.names[k]} sub={t.subs[k]} />
-            ))}
-          </div>
+          {agents}
         </details>
       </div>
     );
@@ -175,6 +183,28 @@ export function ConnectGuide({ mcpUrl, connector, t, team, initial, firstDay, li
 
   const name = t.names[kind];
   const chat = (CHATS as readonly string[]).includes(kind);
+  if (chat && noCloudAi) {
+    return (
+      <div className="card flex flex-col gap-4 text-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-base font-medium">{name}</p>
+          <button type="button" onClick={() => setKind(null)} className="cursor-pointer text-mute hover:text-ink">← {t.pick}</button>
+        </div>
+        <div role="status" className="flex flex-col gap-2 rounded-xl border border-warn p-3">
+          <p className="font-medium">{fill(t.outOfReach.title, name)}</p>
+          <p className="break-words">{fill(t.outOfReach.why, name).replaceAll("{address}", mcpUrl)}</p>
+          <p>{t.outOfReach.tunnel}</p>
+          <code className="self-start rounded-lg bg-mine px-2 py-1 text-xs text-on-mine">./docker/start.sh --tunnel</code>
+          <p>{t.outOfReach.domain}</p>
+          {noCloudAi.guide && <a href={noCloudAi.guide} target="_blank" rel="noreferrer" className="self-start underline underline-offset-4">{t.outOfReach.guide} ↗</a>}
+        </div>
+        <div>
+          <p>{t.outOfReach.own}</p>
+          {agents}
+        </div>
+      </div>
+    );
+  }
   const status = live && <Status connected={live.connected} t={t} waiting={fill(chat ? t.waiting : t.agentWaiting, name)} />;
   // After the sentence is sent: does the AI fetch its briefing, is it at it, or did it answer without the connector.
   const progress = live && (live.connected || !chat) && (

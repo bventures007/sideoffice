@@ -46,7 +46,7 @@ test("A complete backup puts the whole company back: same keys, same files, the 
   // Not into an account that holds data, and not while the company still exists here.
   await expect(readBackupArchive(stream(bytes), check(owner))).rejects.toThrow(/already in use/);
   const other = { id: "u-backup-2", email: "neu@b.c", name: "Neu" };
-  await expect(readBackupArchive(stream(bytes), check(other))).rejects.toThrow(/still exists/);
+  await expect(readBackupArchive(stream(bytes), check(other))).rejects.toMatchObject({ reason: "exists", message: expect.stringMatching(/still exists.*delete the company there/) });
 
   // The account is erased (the worst case), then the backup goes into a fresh one.
   // Whatever lies in the company's folder goes too, also what no row names any more.

@@ -8,11 +8,14 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY . .
 RUN pnpm build && rm -rf .next/cache && pnpm prune --prod
+# Which version this is (src/lib/build.ts). The commit comes from docker/start.sh, as .git is not copied.
+ARG BUILD_COMMIT=
+RUN printf '{"commit":"%s","at":"%s"}\n' "$BUILD_COMMIT" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > build-info.json
 
 FROM node:22-slim
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 SELF_HOST=1 FILES_DIR=/data/files
-COPY --from=build /app/package.json /app/next.config.ts ./
+COPY --from=build /app/package.json /app/next.config.ts /app/build-info.json ./
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/public ./public
 # Applied when the server starts.

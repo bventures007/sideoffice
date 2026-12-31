@@ -26,7 +26,7 @@ back on. A digest cannot be turned round, so the identifier behind it is looked 
 stands nowhere any more loses its row. Never put the digest key itself into a backup: it is the whole server's. The
 password is stored and journalled nowhere (the entry says only that there was one), and the page says that it protects
 the sealed parts alone. Without a password the backup is version 1, as it always was, with a mark of the server's secret (`sealedBy`). `backupCheck` opens every key
-before anything is changed and refuses otherwise (`BackupLocked`: password missing, wrong, or another server's key). An
+before anything is changed and refuses otherwise (`BackupLocked`: password missing, wrong, another server's key, or the company still here; the page has its own words for each). An
 erased person's key is null and stays so; a backup from before the erasure still holds it, and only the server that
 erased them knows to do it again. A new column sealed with `seal` or `digest` in a table of `BACKUP_TABLES` goes into
 `backup-keys.ts`.

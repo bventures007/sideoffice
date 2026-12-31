@@ -12,7 +12,14 @@ You need Docker with Compose (2.24 or newer) and about 4 GB of memory for the bu
 ```
 
 It asks for your email address, writes `docker/.env` with fresh secrets, builds the image, starts SideOffice and its
-database, and prints your password. Then open <http://localhost:3000>.
+database, and prints your password. Then open <http://localhost:3000>. Is port 3000 taken? `WEB_PORT=3100 ./docker/start.sh`
+the first time puts another one into `docker/.env`.
+
+On Linux Docker often wants `sudo`. Then `docker/.env` and `docker/backups` belong to root: use `sudo` for `start.sh`,
+`backup.sh` and `restore.sh` every time, and to read or edit those files.
+
+**It did not start?** `docker compose logs web`, inside the folder `docker/`, says why. The password is in `docker/.env` from the
+first moment on. If the database is late, SideOffice waits a minute for it and then starts over by itself.
 
 Afterwards `docker compose up -d` and the other Compose commands work as well, inside the folder `docker/`.
 
@@ -28,9 +35,9 @@ Afterwards `docker compose up -d` and the other Compose commands work as well, i
 | `DOMAIN`, `COMPOSE_PROFILES` | A public address with https, see below. |
 | `SOURCE_URL` | Where your version's source can be had. Shows a link on the sign-in page, in the account menu and in the help's footer. |
 | `APP_PUSH` | `off` sends nothing to phones, see "The phone app". |
-| `WEB_PORT`, `WEB_BIND` | Port, and which network may reach it. By default only this machine. |
+| `WEB_PORT`, `WEB_BIND` | Port, and which network may reach it. By default only this machine. After a new port change `APP_URL` too. |
 
-Everything else, such as `ADVISOR_KEY`, WhatsApp, Google or an S3 bucket, is optional and explained in `.env.example`.
+Everything else, such as `ADVISOR_KEY`, WhatsApp, Google or an S3 bucket, is optional and explained in `docker/.env.example`.
 After a change run `./docker/start.sh` again: `docker compose restart` does not read the file anew.
 
 **Keep a copy of `docker/.env` apart from your backups.** Without `SECRETS_KEY` the sealed parts of the database are
@@ -87,7 +94,8 @@ you through it. This is what happens:
 2. **The first task.** The desk then gives you one sentence to paste into a chat with that AI. With it the AI sets up your
    desk: it puts in what it knows about you and your business and reports its work there from then on.
 
-An AI in the cloud needs a public https address: your own domain (above), or the tunnel below. An agent on a computer of
+An AI in the cloud needs a public https address: your own domain (above), or the tunnel below. Open SideOffice under that
+address before you connect; under `localhost` or an address of your own network it says so instead of showing the steps. An agent on a computer of
 its own (Claude Code, Codex, OpenClaw) gets a prompt with address and key instead, under Settings › AI & access. On this
 machine it reaches `http://localhost:3000/api/mcp` as well.
 
@@ -170,7 +178,7 @@ Data lies in the Docker volumes `sideoffice_db` and `sideoffice_files`. They out
 
 In the old place, Settings › Company: set a password under "Backup with a password, for another server" and download it.
 In the new one: sign in to an account that has not been set up, open "I have a backup and want to put it back", enter the
-password and choose the file. A backup without a password is refused by any server but its own.
+password and choose the file (its name ends in `-with-password.zip`). A backup without a password is refused by any server but its own.
 
 Everything of the company comes along, files and the whole journal too. Not in it, so do these again afterwards:
 
@@ -178,7 +186,7 @@ Everything of the company comes along, files and the whole journal too. Not in i
 - connect your mailboxes; mail archived before stays behind, so keep the old place until you no longer need it
 - link WhatsApp, and connect the tools in the tool cupboard
 - set up workers with their keys
-- in your shop, payment provider and so on, change the address they deliver to: it lies on the new server now, and each
+- in what delivers to it, such as a form tool, a calendar or a payment service, change the address they deliver to: it lies on the new server now, and each
   source shows it under Settings › Sources
 
 Then end the AI's connector to the old place, or it goes on working there. The company you left stays as it is until you
